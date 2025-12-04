@@ -1,50 +1,85 @@
-@font-face {
-  font-family: 'Uncut Sans Variable';
-  src: url('/fonts/UncutSans-Variable.ttf') format('truetype');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
+/* app/globals.css - Design Tokens System */
 @import "tailwindcss";
+
+/* ============================================
+   DESIGN TOKENS  
+   Change brand colors here, everything updates!
+   ============================================ */
 
 @layer base {
   :root {
+    /* ===== COLOR TOKENS ===== */
+    
+    /* Primary - Green */
     --primary: 160 100% 33%;              /* #00A859 */
     --primary-foreground: 0 0% 100%;      /* #FFFFFF */
+    
+    /* Foreground - Main Text */
     --foreground: 210 8% 11%;             /* #1A1B1D */
     --foreground-muted: 0 0% 5%;          /* #0D0D0D */
+    
+    /* Secondary - Light green background */
     --secondary: 148 88% 93%;             /* #DEFCEE */
     --secondary-foreground: 160 100% 33%; /* #00A859 */
+    
+    /* Background */
     --background: 0 0% 100%;              /* #FFFFFF */
     --background-muted: 0 0% 95%;         /* #F3F3F3 */
+    
+    /* Destructive - Red */
     --destructive: 356 100% 60%;          /* #FF3B30 */
     --destructive-foreground: 0 0% 100%;  /* #FFFFFF */
+    
+    /* Status Colors */
     --status-active: 155 47% 24%;         /* #1C5D3D */
     --status-pending: 37 100% 45%;        /* #E68600 */
     --status-inactive: 351 77% 49%;       /* #DD1E3D */
+    
+    /* Border & Input */
     --border: 0 0% 90%;                   /* #E6E6E6 */
     --input: 0 0% 90%;                    /* #E6E6E6 */
     --input-border: 0 0% 82%;             /* #D1D1D1 */
+    
+    /* Card */
     --card: 0 0% 100%;                    /* #FFFFFF */
     --card-foreground: 210 8% 11%;        /* #1A1B1D */
+    
+    /* Muted - For subtle text and backgrounds */
     --muted: 0 0% 95%;                    /* #F3F3F3 */
     --muted-foreground: 0 0% 42%;         /* #6A6A6A */
+    
+    /* Accent - For highlights */
     --accent: 148 88% 93%;                /* #DEFCEE */
     --accent-foreground: 160 100% 33%;    /* #00A859 */
-    --radius-sm: 0.25rem;
-    --radius-md: 0.5rem;
-    --radius-lg: 0.75rem;
-    --radius-xl: 1rem;
+    
+    /* ===== RADIUS TOKENS ===== */
+    --radius-sm: 0.25rem;   /* 4px */
+    --radius-md: 0.5rem;    /* 8px */
+    --radius-lg: 0.75rem;   /* 12px */
+    --radius-xl: 1rem;      /* 16px */
+    
+    /* ===== SHADOW TOKENS ===== */
     --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
     --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
     --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
   }
+  
+  /* Dark mode tokens (if needed later) */
+  .dark {
+    --background: 210 8% 11%;
+    --foreground: 0 0% 98%;
+    --primary: 160 100% 40%;
+    /* ... add dark mode colors here */
+  }
 }
+
+/* ============================================
+   BASE STYLES
+   ============================================ */
 
 @layer base {
   * {
-    border-color: hsl(var(--border));  /* ✅ Changed from @apply */
+    border-color: hsl(var(--border));
   }
   
   body {
@@ -54,6 +89,7 @@
     font-feature-settings: 'rlig' 1, 'calt' 1;
   }
   
+  /* Custom scrollbar */
   ::-webkit-scrollbar {
     width: 8px;
     height: 8px;
@@ -73,8 +109,24 @@
   }
 }
 
+/* ============================================
+   TYPOGRAPHY UTILITIES
+   Based on your Figma specs
+   ============================================ */
+
 @layer components {
+  /* Title 1 - Auth pages, main headings */
   .text-title-1 {
+    color: hsl(var(--foreground));
+    font-family: 'Uncut Sans Variable', sans-serif;
+    font-size: 32px;
+    font-weight: 600;
+    line-height: normal;
+  }
+  
+  
+  /* Title 2 - Section headings */
+  .text-title-2 {
     color: hsl(var(--foreground-muted));
     font-family: 'Uncut Sans Variable', sans-serif;
     font-size: 28px;
@@ -83,14 +135,7 @@
     letter-spacing: -0.56px;
   }
   
-  .text-title-2 {
-    color: hsl(var(--foreground));
-    font-family: 'Uncut Sans Variable', sans-serif;
-    font-size: 32px;
-    font-weight: 600;
-    line-height: normal;
-  }
-  
+  /* Title 3 - Greetings (muted) - "Hello," */
   .text-title-3-muted {
     color: hsl(var(--foreground-muted) / 0.5);
     font-family: 'Uncut Sans Variable', sans-serif;
@@ -99,6 +144,7 @@
     line-height: normal;
   }
   
+  /* Title 3 - Names - "John Italume" */
   .text-title-3 {
     color: hsl(var(--foreground-muted));
     font-family: 'Uncut Sans Variable', sans-serif;
@@ -107,6 +153,7 @@
     line-height: normal;
   }
   
+  /* Nav Item Active */
   .text-nav-active {
     color: hsl(var(--foreground));
     font-family: 'Uncut Sans Variable', sans-serif;
@@ -115,6 +162,7 @@
     line-height: normal;
   }
   
+  /* Nav Item Inactive */
   .text-nav-inactive {
     color: hsl(var(--foreground) / 0.7);
     font-family: 'Uncut Sans Variable', sans-serif;
@@ -123,6 +171,7 @@
     line-height: normal;
   }
   
+  /* Input Label */
   .text-label {
     color: hsl(var(--muted-foreground));
     font-family: 'Uncut Sans Variable', sans-serif;
@@ -132,14 +181,16 @@
     letter-spacing: -0.21px;
   }
   
+  /* Body - Regular paragraph text */
   .text-body {
-    color: hsl(var(--foreground));
+    color: #1A1B1D;
     font-family: 'Uncut Sans Variable', sans-serif;
     font-size: 14px;
     font-weight: 500;
     line-height: normal;
   }
   
+  /* Subtext - Descriptions */
   .text-subtext {
     color: hsl(var(--foreground-muted) / 0.5);
     font-family: 'Uncut Sans Variable', sans-serif;
@@ -148,6 +199,7 @@
     line-height: 130%;
   }
   
+  /* Status Badge - Active */
   .text-status-active {
     color: hsl(var(--status-active));
     font-family: 'Uncut Sans Variable', sans-serif;
@@ -157,6 +209,7 @@
     text-align: center;
   }
   
+  /* Status Badge - Pending */
   .text-status-pending {
     color: hsl(var(--status-pending));
     font-family: 'Inter Variable', sans-serif;
@@ -166,6 +219,7 @@
     text-align: center;
   }
   
+  /* Status Badge - Inactive */
   .text-status-inactive {
     color: hsl(var(--status-inactive));
     font-family: 'Uncut Sans Variable', sans-serif;
@@ -174,14 +228,132 @@
     line-height: 20px;
     text-align: center;
   }
+  
+  /* ===== BUTTON VARIANTS ===== */
+  
+  /* Button Base - Common styles for all buttons */
+  .btn-base {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 500;
+    transition: all 0.2s ease-in-out;
+    outline: none;
+  }
+  
+  .btn-base:focus-visible {
+    outline: 2px solid hsl(var(--primary));
+    outline-offset: 2px;
+  }
+  
+  .btn-base:disabled {
+    pointer-events: none;
+    opacity: 0.5;
+  }
+  
+  /* Primary Button - Green */
+  .btn-primary {
+    background-color: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+  }
+  
+  .btn-primary:hover:not(:disabled) {
+    background-color: hsl(var(--primary) / 0.9);
+  }
+  
+  .btn-primary:active:not(:disabled) {
+    background-color: hsl(var(--primary) / 0.8);
+  }
+  
+  /* Secondary Button - Light green */
+  .btn-secondary {
+    background-color: hsl(var(--secondary));
+    color: hsl(var(--secondary-foreground));
+  }
+  
+  .btn-secondary:hover:not(:disabled) {
+    background-color: hsl(var(--secondary) / 0.8);
+  }
+  
+  .btn-secondary:active:not(:disabled) {
+    background-color: hsl(var(--secondary) / 0.7);
+  }
+  
+  /* Destructive Button - Red */
+  .btn-destructive {
+    background-color: hsl(var(--destructive));
+    color: hsl(var(--destructive-foreground));
+  }
+  
+  .btn-destructive:hover:not(:disabled) {
+    background-color: hsl(var(--destructive) / 0.9);
+  }
+  
+  .btn-destructive:active:not(:disabled) {
+    background-color: hsl(var(--destructive) / 0.8);
+  }
+  
+  /* Outline Button - Border only */
+  .btn-outline {
+    background-color: transparent;
+    border: 2px solid hsl(var(--input-border));
+    color: hsl(var(--foreground));
+  }
+  
+  .btn-outline:hover:not(:disabled) {
+    background-color: hsl(var(--accent));
+    color: hsl(var(--accent-foreground));
+  }
+  
+  .btn-outline:active:not(:disabled) {
+    background-color: hsl(var(--accent) / 0.8);
+  }
+  
+  .btn-outline:focus-visible {
+    outline-color: hsl(var(--primary));
+    border-color: hsl(var(--primary));
+  }
+  
+  /* Ghost Button - No background */
+  .btn-ghost {
+    background-color: transparent;
+    color: hsl(var(--foreground));
+  }
+  
+  .btn-ghost:hover:not(:disabled) {
+    background-color: hsl(var(--accent));
+    color: hsl(var(--accent-foreground));
+  }
+  
+  .btn-ghost:active:not(:disabled) {
+    background-color: hsl(var(--accent) / 0.8);
+  }
 }
 
+/* ============================================
+   COMPONENT UTILITIES
+   ============================================ */
+
 @layer utilities {
+  /* Background variants */
   .bg-nav-item {
     background-color: hsl(var(--background-muted));
   }
   
   .bg-light-green {
     background-color: hsl(var(--secondary));
+  }
+  
+  /* Text with opacity (e.g., text-foreground/70) */
+  .text-foreground\/70 {
+    color: hsl(var(--foreground) / 0.7);
+  }
+  
+  .text-foreground\/80 {
+    color: hsl(var(--foreground) / 0.8);
+  }
+  
+  .text-foreground\/50 {
+    color: hsl(var(--foreground) / 0.5);
   }
 }

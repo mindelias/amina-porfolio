@@ -1,87 +1,127 @@
 // app/(auth)/layout.tsx
-import { ReactNode } from 'react';
+"use client";
 
-export default function AuthLayout({ children }: { children: ReactNode }) {
+import { usePathname } from "next/navigation";
+import Image from "next/image";
+import { Typography } from "@/components/ui/Typography";
+
+// Configuration for each auth page
+const authPageConfig: Record<
+  string,
+  {
+    layout: "split" | "single";
+    showPromo?: boolean;
+    promoTitle?: string;
+    centerContent?: boolean;
+  }
+> = {
+  "/login": {
+    layout: "split",
+    showPromo: true,
+    promoTitle: "Generate receipt in a few clicks",
+  },
+  "/register": {
+    layout: "split",
+    showPromo: true,
+    promoTitle: "Generate receipt in a few clicks",
+  },
+  "/forgot-password": {
+    layout: "split",
+    showPromo: true,
+    promoTitle: "Generate receipt in a few clicks",
+  },
+  "/reset-password": {
+    layout: "split",
+    showPromo: true,
+    promoTitle: "Generate receipt in a few clicks",
+  },
+  "/link-sent": {
+    layout: "single",
+    centerContent: true,
+  },
+  "/onboarding-complete": {
+    layout: "single",
+    centerContent: true,
+  },
+};
+
+export default function AuthLayout({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  const config = authPageConfig[pathname] || authPageConfig["/login"];
+
+  // Single screen layout (for success pages, etc.)
+  if (config.layout === "single") {
+    return (
+      <div className="min-h-screen bg-background flex flex-col">
+        {/* Header */}
+        <header className="p-6 md:p-8">
+          <div className="flex items-center gap-2">
+            <div className="w-10 h-10 bg-primary rounded flex items-center justify-center">
+              <span className="text-white font-bold text-xl">F</span>
+            </div>
+            <span className="text-xl font-semibold text-foreground">FAAN</span>
+          </div>
+        </header>
+
+        {/* Content */}
+        <main className={`flex-1 flex items-center justify-center px-6 ${config.centerContent ? "py-12" : ""}`}>
+          <div className="w-full max-w-md">{children}</div>
+        </main>
+      </div>
+    );
+  }
+
+  // Split screen layout (login, register, etc.)
   return (
-    <div className="min-h-screen flex">
-      {/* Left Side - Form */}
-      <div className="w-full lg:w-1/2 flex items-center justify-center p-8 bg-white">
-        <div className="w-full max-w-md">
-          {/* Logo */}
-          <div className="mb-8">
-            <div className="flex items-center gap-2">
-              <div className="w-12 h-12 bg-emerald-600 rounded flex items-center justify-center">
-                <span className="text-white font-bold text-xl">F</span>
-              </div>
-              <span className="text-2xl font-bold text-gray-900">FAAN</span>
+    <div className="max-h-screen grid lg:grid-cols-2">
+      {/* Left side - Form */}
+      <div className="flex flex-col bg-background">
+        {/* Logo */}
+        <div className="p-6 md:p-8">
+          <div className="flex items-center gap-2">
+            <Image src="/images/logo.png" alt="logo" width={40} height={40} />
+          </div>
+        </div>
+
+        {/* Form Content */}
+        <div className="flex-1 flex items-center justify-center px-6 py-12">
+          <div className="w-full max-w-md">{children}</div>
+        </div>
+      </div>
+
+      {/* Right side - Promo (hidden on mobile) */}
+      {config.showPromo && (
+        <div className="hidden  h-[98vh] rounded-2xl lg:flex flex-col bg-light-green p-12 relative overflow-hidden">
+          {/* Promo content */}
+
+          <div className="flex-1 flex flex-col items-center justify-center relative z-10">
+            {/* Title */}
+            <Typography variant="title-1">{config.promoTitle}</Typography>
+
+            {/* Mock receipt card */}
+            <div className="w-full max-w-sm mt-8   relative">
+              <Image
+                src="/images/auth-layout-image.svg"
+                alt="layout-decorative image"
+                fill
+                style={{ objectFit: "contain" }}
+              />
             </div>
           </div>
 
-          {/* Form Content */}
-          {children}
+          {/* Decorative receipt icon */}
+          <div className="absolute bottom-8 right-8 opacity-20">
+            <div className="w-32 h-32 bg-primary/30 rounded-2xl transform rotate-12"></div>
+          </div>
 
           {/* Footer */}
-          <div className="mt-8 text-center">
-            <p className="text-sm text-gray-500">
-              Powered by{' '}
-              <span className="font-medium text-emerald-600">FAAN Tech</span>
+          <div className="relative z-10 text-center mt-8">
+            <p className="text-sm text-foreground/60">
+              Powered by: <span className="font-medium text-foreground">FAAN Tech</span>
             </p>
           </div>
         </div>
-      </div>
-
-      {/* Right Side - Promo */}
-      <div className="hidden lg:flex lg:w-1/2 bg-emerald-50 items-center justify-center p-12 relative overflow-hidden">
-        <div className="max-w-md z-10">
-          <h2 className="text-3xl font-bold text-gray-900 mb-4">
-            Generate receipt in a few clicks
-          </h2>
-
-          {/* Mock Receipt Preview */}
-          <div className="bg-white rounded-lg shadow-xl p-6 mt-8 relative">
-            <div className="flex items-center gap-2 mb-4">
-              <div className="w-8 h-8 bg-emerald-600 rounded flex items-center justify-center">
-                <span className="text-white font-bold text-sm">F</span>
-              </div>
-              <span className="font-bold text-gray-900">FAAN</span>
-            </div>
-
-            <div className="space-y-3 text-sm">
-              <div className="flex justify-between text-gray-600">
-                <span>⌂ Home</span>
-                <span className="text-right">Hello, John Italume<br/><span className="text-xs">john@email.com</span></span>
-              </div>
-              
-              <div className="border-t border-gray-200 pt-3 space-y-2 text-gray-600">
-                <div>⟲ History</div>
-                <div>⊞ Audit log</div>
-                <div>⇄ BC data sync</div>
-                <div>👤 User management</div>
-                <div>⚙ Settings</div>
-              </div>
-
-              <div className="border-t border-gray-200 pt-3">
-                <div className="flex gap-2">
-                  <button className="flex-1 bg-emerald-500 text-white py-2 px-4 rounded text-xs font-medium">
-                    Generate
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Decorative Receipt Icon */}
-          <div className="absolute bottom-8 right-8 opacity-20">
-            <svg width="120" height="120" viewBox="0 0 24 24" fill="none" className="text-emerald-600">
-              <path d="M9 12h6m-6 4h6m-6-8h6m-9 14h12a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" 
-                    stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-            </svg>
-          </div>
-        </div>
-
-        {/* Background decoration */}
-        <div className="absolute inset-0 bg-gradient-to-br from-emerald-100 to-transparent opacity-50"></div>
-      </div>
+      )}
     </div>
   );
 }
