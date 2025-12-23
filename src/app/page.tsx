@@ -1,3 +1,4 @@
+import { ROUTE_PATHS } from "@/lib/constants";
 import { redirect } from "next/navigation";
 
 export default function Home() {
@@ -5,13 +6,12 @@ export default function Home() {
   const accessToken =  ""; //get access token from cookie or local storage
 
   if (accessToken) {
-    redirect("/dashboard"); // dashboard home
+    redirect(ROUTE_PATHS.APP.DASHBOARD); // dashboard home
   }
 
-  redirect("/login");
+  redirect(ROUTE_PATHS.AUTH.LOGIN);
 }
 
  
 
 
- 

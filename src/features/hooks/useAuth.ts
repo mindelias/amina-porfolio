@@ -1,5 +1,6 @@
 'use client';
 
+import { ROUTE_PATHS } from '@/lib/constants';
 import { ForgotPasswordRequest, LoginRequest, RegisterRequest, ResetPasswordRequest } from '@/lib/types/auth.types';
 import { useMutation } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
@@ -40,7 +41,7 @@ export function useLogin() {
     onSuccess: (data) => {
       console.log('Login successful:', data);
       // Redirect to dashboard
-      router.push('/dashboard');
+      router.push(ROUTE_PATHS.APP.DASHBOARD);
     },
     onError: (error) => {
       console.error('Login failed:', error);
@@ -72,7 +73,7 @@ export function useLogout() {
     },
     onSuccess: () => {
       console.log('Logout successful');
-      router.push('/login');
+      router.push(ROUTE_PATHS.AUTH.LOGIN);
     },
     onError: (error) => {
       console.error('Logout failed:', error);
@@ -111,7 +112,7 @@ export function useRegister() {
       return data;
     },
     onSuccess: () => {
-      router.push('/login');
+      router.push(ROUTE_PATHS.AUTH.LOGIN);
     },
   });
 }
@@ -136,7 +137,7 @@ export function useResetPassword() {
       return data;
     },
     onSuccess: () => {
-      router.push('/login');
+      router.push(ROUTE_PATHS.AUTH.LOGIN);
     },
   });
 }

@@ -1,11 +1,12 @@
 import { PasswordStrengthCheck } from "../types/auth.types";
-import { z } from 'zod';
+import * as yup from 'yup';
   
-export const loginSchema = z.object({
-  email: z.string().min(1, 'Email is required').email('Invalid email'),
-  password: z.string().min(1, 'Password is required'),
-});
+ 
+export const loginSchema = yup.object().shape({
+ email: yup.string().email("Enter a valid email").required("Email is required"),
+  password: yup.string().required("Password is required")
 
+})
 
  
 export const getPasswordStrength = (password: string): PasswordStrengthCheck => {
@@ -37,36 +38,35 @@ export const sanitizeInput = (input: string): string => {
 
 
 
-
-export const ForgotPasswordSchema = z.object({
-  email: z.string()
+export const ForgotPasswordSchema = yup.object().shape({
+  email: yup.string()
     .email("Enter a valid email")
-     
+    .required("Email is required"),
 })
 
-// export const  passwordResetSchema = z.object({
-//   password: z
-//     .string()
-     
-//     .min(8, "Password must be at least 8 characters")
-//     .matches(
-//       /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]/,
-//       "Password must contain uppercase, lowercase, number and special character"
-//     )
-//     .test(
-//       "not-same-as-current",
-//       "New password must be different from current password",
-//       function (value) {
-//         return value !== this.parent.currentPassword;
-//       }
-//     ),
-//   confirmPassword: Yup
-//     .string()
-//     .required("Please retype your new password")
-//     .oneOf([Yup.ref("password")], "Passwords must match"),
+export const  passwordResetSchema = yup.object().shape({
+  password: yup
+    .string()
+    .required("New password is required")
+    .min(8, "Password must be at least 8 characters")
+    .matches(
+      /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]/,
+      "Password must contain uppercase, lowercase, number and special character"
+    )
+    .test(
+      "not-same-as-current",
+      "New password must be different from current password",
+      function (value) {
+        return value !== this.parent.currentPassword;
+      }
+    ),
+  confirmPassword: yup
+    .string()
+    .required("Please retype your new password")
+    .oneOf([yup.ref("password")], "Passwords must match"),
 
-//     otp: Yup
-//     .string()
-//     .required("Verification code is required")
-//     .min(6, "Verification code must be 6 digits")
-// });
+    otp: yup
+    .string()
+    .required("Verification code is required")
+    .min(6, "Verification code must be 6 digits")
+});

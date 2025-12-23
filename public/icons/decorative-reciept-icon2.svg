@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="122" height="160" viewBox="0 0 122 160" fill="none">
+  <g clip-path="url(#clip0_663_4955)">
+    <rect y="53.9346" width="129.107" height="134.449" rx="14.2463" transform="rotate(-24.6926 0 53.9346)" fill="white"/>
+    <rect x="9.44678" y="57.4312" width="114.523" height="37.3797" rx="7.12314" transform="rotate(-24.6926 9.44678 57.4312)" fill="#D9EFE5"/>
+    <rect x="30.0952" y="103.088" width="114.523" height="37.3797" rx="7.12314" transform="rotate(-24.6926 30.0952 103.088)" fill="#D9EFE5"/>
+    <rect x="40.6899" y="125.385" width="115.751" height="4.45196" rx="1.78079" transform="rotate(-24.6926 40.6899 125.385)" fill="#F3F3F3"/>
+    <rect x="44.7837" y="134.285" width="115.751" height="4.45196" rx="1.78079" transform="rotate(-24.6926 44.7837 134.285)" fill="#F3F3F3"/>
+  </g>
+  <rect x="0.759894" y="54.2158" width="127.961" height="133.303" rx="13.6733" transform="rotate(-24.6926 0.759894 54.2158)" stroke="#ECECEC" stroke-width="1.14587" stroke-dasharray="4.2 4.2"/>
+  <defs>
+    <clipPath id="clip0_663_4955">
+      <rect y="53.9346" width="129.107" height="134.449" rx="14.2463" transform="rotate(-24.6926 0 53.9346)" fill="white"/>
+    </clipPath>
+  </defs>
+</svg>

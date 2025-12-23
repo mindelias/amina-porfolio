@@ -27,7 +27,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+      <body className={`${geistSans.variable} ${geistMono.variable} antialiased font-uncut-sans  `}>
         <ReactQueryProvider>
           <ToastContainer className="p-3 w-fit text-sm" />
           {children}

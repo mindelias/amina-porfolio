@@ -44,7 +44,11 @@ export interface ForgotPasswordRequest {
 }
 
 export interface ResetPasswordRequest {
-  token: string;
+  password: string;
+  confirmPassword: string;
+}
+export interface PasswordResetPayload {
+  otp: string;
   password: string;
   confirmPassword: string;
 }
@@ -66,4 +70,40 @@ export interface PasswordStrengthCheck {
   uppercase: boolean;
   numbers: boolean;
   length: boolean;
+}
+
+export interface InputProps {
+  label?: string;
+  error?: string;
+  className?: string;
+  disabled?: boolean;
+  placeholder?: string;
+  value?: string;
+  onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  type?: string;
+}
+
+export interface FormInputProps extends InputProps {
+  name?: string;
+  required?: boolean;
+  maxLength?: number;
+}
+
+export interface PasswordInputProps extends FormInputProps {
+  showStrengthIndicator?: boolean;
+}
+
+export interface ApiResponse<T = unknown> {
+  success: boolean;
+  data?: T;
+  message?: string;
+  error?: string;
+}
+
+export interface LoginCredentials {
+  email: string;
+  password: string;
+}
+export interface FormData {
+  [key: string]: unknown;
 }

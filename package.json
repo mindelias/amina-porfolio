@@ -13,6 +13,7 @@
     "@solar-icons/react": "^1.0.1",
     "@tanstack/react-query": "^5.90.11",
     "@tanstack/react-query-devtools": "^5.91.1",
+    "axios": "^1.13.2",
     "install": "^0.13.0",
     "next": "16.0.6",
     "npm": "^11.6.4",
@@ -21,7 +22,7 @@
     "react-hook-form": "^7.67.0",
     "react-toastify": "^11.0.5",
     "tailwind-merge": "^3.4.0",
-    "zod": "^4.1.13"
+    "yup": "^1.7.1"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
