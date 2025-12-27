@@ -1,18 +1,17 @@
 import axios, { AxiosError, AxiosInstance, AxiosResponse } from 'axios'
 import qs from 'qs'
-import {  saveLocalState } from '../../utils/localStorage'
-import { useAuthStore } from '../../store/authStore';
+import { saveLocalState } from './localStorage';
 
  
 
 interface ApiError {
   message: string;
   status?: number;
-  data?: any;
+  data?: unknown;
   isApiError?:  boolean;
 }
 
-export const responseInterceptor = (response: AxiosResponse<any, any>) => {
+export const responseInterceptor = (response: AxiosResponse<unknown, unknown>) => {
     return response
 }
 
@@ -36,7 +35,7 @@ export const responseErr = (
               break;
             case 401:
               window.location.hash = "#/auth";
-              useAuthStore.getState().logout();
+              // useAuthStore.getState().logout();
               errorMessage = "Authentication required.";
               break;
             case 403:

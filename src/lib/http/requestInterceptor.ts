@@ -1,7 +1,7 @@
 import { InternalAxiosRequestConfig } from "axios";
-import { getSavedState } from "../../utils/localStorage";
-import { STORAGE_KEYS } from "../../utils/constants/constants";
-
+import { getSavedState } from "./localStorage";
+import { STORAGE_KEYS } from "../constants";
+ 
 export const requestInteceptor = (config: InternalAxiosRequestConfig) => {
   const savedState = getSavedState(STORAGE_KEYS.USER_DATA);
   const access_token = savedState?.token;

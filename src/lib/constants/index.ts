@@ -78,3 +78,22 @@ export const API_ENDPOINTS = {
 
   CMS_FAQ: "/Faq/GetProductFaqs",
 } as const;
+
+
+// Storage Keys
+export const STORAGE_KEYS = {
+  AUTH_TOKEN: "faan_auth_token",
+  USER_DATA: "faan_user_data",
+  METER_NUMBER: "meter_number",
+  REMEMBER_METER: "faan_remember_meter",
+} as const;
+
+export const PRODUCT_NAME = "EMS Self-Service Portal";
+export const PAYMENT_STATUS = {
+  UNPAID: "Unpaid invoice",
+  PAID: "Paid invoice",
+  AWAITING_VENDING: "Awaiting vending",
+  SUCCESS: "Successful",  
+  PENDING: "Pending",
+  FAILED: "Failed",
+};
