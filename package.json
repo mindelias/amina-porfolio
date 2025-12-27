@@ -1,5 +1,5 @@
 {
-  "name": "e-receipt-web",
+  "name": "idea8lab",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -9,6 +9,14 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@hookform/resolvers": "^5.2.2",
+    "@solar-icons/react": "^1.0.1",
+    "@tanstack/react-query": "^5.90.11",
+    "@tanstack/react-query-devtools": "^5.91.1",
+    "axios": "^1.13.2",
+    "framer-motion": "^12.23.26",
+    "install": "^0.13.0",
+    "lucide-react": "^0.562.0",
     "next": "16.0.6",
     "react": "19.2.0",
     "react-dom": "19.2.0"
