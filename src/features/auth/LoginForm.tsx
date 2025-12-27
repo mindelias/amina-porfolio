@@ -9,7 +9,7 @@ import { CustomInput } from "@/components/ui/CustomInput";
 import Link from "next/link";
 import { useLogin } from "../hooks/useAuth";
 import { LoginRequest } from "@/lib/types/auth.types";
-import { Button } from "@/components/ui/Button";
+import { Button } from "@/components/ui/CustomButton";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { ROUTE_PATHS } from "@/lib/constants";
 

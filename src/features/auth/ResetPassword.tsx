@@ -7,7 +7,7 @@ import { passwordResetSchema } from "@/lib/validation-schemas/auth-validation";
 import { ResetPasswordRequest } from "@/lib/types/auth.types";
 import { Typography } from "@/components/ui/Typography";
 import PasswordInput from "@/components/ui/PasswordInput";
-import { Button } from "@/components/ui/Button";
+import { Button } from "@/components/ui/CustomButton";
  
 const ResetPassword = () => {
   const { isPending, mutateAsync } = useResetPassword();

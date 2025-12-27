@@ -3,7 +3,7 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import { useForm } from "react-hook-form";
 import { useForgotPassword } from "../hooks/useAuth";
 import { ForgotPasswordRequest } from "@/lib/types/auth.types";
-import { Button } from "@/components/ui/Button";
+import { Button } from "@/components/ui/CustomButton";
 import { ForgotPasswordSchema } from "@/lib/validation-schemas/auth-validation";
 import { Typography } from "@/components/ui/Typography";
 import { CustomInput } from "@/components/ui/CustomInput";

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { Typography } from "@/components/ui/Typography";
-import { Button } from "@/components/ui/Button";
+import { Button } from "@/components/ui/CustomButton";
 
 const LinkSent = () => {
     const router = useRouter();
