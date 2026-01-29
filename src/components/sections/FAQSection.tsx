@@ -53,7 +53,7 @@ export function FAQSection() {
               <Typography variant="button">Book a call</Typography>
             </button>
             <Typography variant="body" className="text-muted-foreground">
-              or email us @email.com
+              or email us  <strong>info@idea8lab.com</strong>
             </Typography>
           </div>
           
@@ -94,11 +94,11 @@ function FAQItem({ question, answer, isOpen, onToggle }: FAQItemProps) {
         className="w-full flex items-center justify-between p-6 text-left hover:bg-muted/50 transition-colors"
         aria-expanded={isOpen}
       >
-        <Typography variant="body-medium" className="pr-4">
+        <Typography variant="body-large" className="pr-4 font-semibold!">
           {question}
         </Typography>
         <span
-          className={`text-primary text-2xl flex-shrink-0 transition-transform ${
+          className={`text-primary text-2xl shrink-0 transition-transform ${
             isOpen ? 'rotate-45' : ''
           }`}
         >
@@ -121,13 +121,3 @@ function FAQItem({ question, answer, isOpen, onToggle }: FAQItemProps) {
     </div>
   )
 }
-
-/**
- * Design Notes:
- * - Two-column layout: sticky header on left, accordion on right
- * - First FAQ open by default
- * - Smooth expand/collapse animation
- * - Plus icon rotates to X when open
- * - Hover effect on question
- * - Accessible: keyboard navigation, ARIA attributes
- */

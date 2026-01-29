@@ -17,8 +17,8 @@ export function AboutSection() {
             </div>
             
             {/* Quote */}
-            <Typography variant="title-2" as="blockquote" className="leading-relaxed">
-              &quot;The technical execution on this project was exceptional.&quot;
+            <Typography variant="title-3" as="blockquote" className="leading-relaxed">
+              &quot;The technical execution on this <br/> project was exceptional.&quot;
             </Typography>
             
             {/* Attribution */}
@@ -34,7 +34,7 @@ export function AboutSection() {
           
           {/* Right Side - Brand Statement */}
           <div className="space-y-6">
-            <Typography variant="title-2" as="h2" className="leading-tight">
+            <Typography variant="title-2" as="h2" className="leading-tight font-medium">
               We are <span className="text-primary">Idea8lab</span>, Where innovation meets precision and ideas are transformed into exceptional digital experiences that drive growth and impact
             </Typography>
           </div>

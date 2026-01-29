@@ -63,11 +63,11 @@ interface ProcessStepProps {
 
 function ProcessStep({ number, title, description }: ProcessStepProps) {
   return (
-    <div className="flex gap-6 group">
+    <div className="flex gap-6 group border-t pt-8">
       {/* Number Badge */}
-      <div className="flex-shrink-0">
-        <div className="w-14 h-14 rounded-full border-2 border-muted-foreground/20 flex items-center justify-center bg-background group-hover:border-primary group-hover:text-primary transition-colors">
-          <Typography variant="title-3" className="font-bold">
+      <div className="shrink-0">
+        <div className="w-10 h-10 rounded-full border-2 border-muted-foreground/20 flex items-center justify-center bg-background group-hover:border-primary group-hover:text-primary transition-colors">
+          <Typography variant="nav-title" className="font-bold">
             {number}
           </Typography>
         </div>

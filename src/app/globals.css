@@ -113,7 +113,7 @@
   /* Title 2 - Section headings */
   .text-title-2 {
     font-family: "inter-variable", sans-serif;
-    font-weight: 500;
+    font-weight: 600;
     font-size: 40px;
     line-height: 110%;
     letter-spacing: -0.02em; /* -2% */
@@ -122,7 +122,7 @@
   /* Title 3 - Subsection headings */
   .text-title-3 {
     font-family: "inter-variable", sans-serif;
-    font-weight: 600;
+    font-weight: 500;
     font-size: 24px;
     line-height: 110%;
     letter-spacing: -0.02em; /* -2% */

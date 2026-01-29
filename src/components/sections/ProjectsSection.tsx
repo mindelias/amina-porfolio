@@ -15,7 +15,7 @@ const projects = [
     title: 'Building a secure global payment platform for enterprise-scale transactions',
     tags: ['Fintech', 'Web app', 'Global payments'],
     imageSrc: '/images/projects/payment-platform.svg',
-    bgColor: 'bg-gray-800',
+    bgColor: 'bg-gray-100',
   },
 ]
 
@@ -86,9 +86,9 @@ function ProjectCard({ title, tags, imageSrc, bgColor }: ProjectCardProps) {
           {tags.map((tag, index) => (
             <span
               key={index}
-              className="px-4 py-2 bg-muted rounded-full"
+              className="px-4 py-2 bg-border rounded-full"
             >
-              <Typography variant="caption" className="font-medium">
+              <Typography variant="body" className="font-semibold">
                 {tag}
               </Typography>
             </span>
