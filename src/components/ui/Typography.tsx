@@ -1,24 +1,20 @@
-import React, { JSX } from 'react';
+import React from 'react';
 import { cn } from '@/lib/utils';
 
-/* ========================================
-   TYPOGRAPHY COMPONENT
-   Supports all HTML events: onClick, onKeyDown, etc.
-   ======================================== */
+
 
 type TypographyVariant =
-  | 'body'
-  | 'nav-active'
-  | 'nav-inactive'
-  | 'title-1'
-  | 'title-2'
-  | 'title-3-greeting'
-  | 'title-3-name'
-  | 'input-label'
-  | 'subtext'
-  | 'status-active'
-  | 'status-inactive'
-  | 'status-pending';
+  | 'title-1'      // 52px, 600 - Hero titles
+  | 'title-2'      // 40px, 500 - Section headings
+  | 'title-3'      // 24px, 600 - Subsection headings
+  | 'nav-title'    // 18px, 600 - Navigation titles
+  | 'subtitle'     // 16px, 500 - Descriptions
+  | 'body'         // 14px, 400 - Regular text
+  | 'body-small'   // 12px, 400
+  | 'body-large'   // 20px, 400
+  | 'body-medium'  // 14px, 500 - Emphasis text
+  | 'caption'      // 12px, 400 - Small text
+  | 'button';      // 14px, 600 - Button text
 
 // Base props
 interface BaseTypographyProps {
@@ -31,7 +27,6 @@ interface BaseTypographyProps {
 interface LabelTypographyProps extends BaseTypographyProps {
   as: 'label';
   htmlFor?: string;
-  // All label HTML attributes and events
   onClick?: React.MouseEventHandler<HTMLLabelElement>;
   onKeyDown?: React.KeyboardEventHandler<HTMLLabelElement>;
   onKeyUp?: React.KeyboardEventHandler<HTMLLabelElement>;
@@ -39,14 +34,12 @@ interface LabelTypographyProps extends BaseTypographyProps {
   onMouseLeave?: React.MouseEventHandler<HTMLLabelElement>;
   onFocus?: React.FocusEventHandler<HTMLLabelElement>;
   onBlur?: React.FocusEventHandler<HTMLLabelElement>;
-  // Add any other attributes you need
-  [key: string]: unknown; // Allows all other HTML attributes
+  [key: string]: unknown;
 }
 
 // Props for heading elements
 interface HeadingTypographyProps extends BaseTypographyProps {
-  as: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
-  // All heading HTML attributes and events
+  as: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' ;
   onClick?: React.MouseEventHandler<HTMLHeadingElement>;
   onKeyDown?: React.KeyboardEventHandler<HTMLHeadingElement>;
   onKeyUp?: React.KeyboardEventHandler<HTMLHeadingElement>;
@@ -59,8 +52,7 @@ interface HeadingTypographyProps extends BaseTypographyProps {
 
 // Props for other elements (p, span, div)
 interface OtherTypographyProps extends BaseTypographyProps {
-  as?: 'p' | 'span' | 'div';
-  // All HTML attributes and events
+  as?: 'p' | 'span' | 'div' | 'blockquote';
   onClick?: React.MouseEventHandler<HTMLElement>;
   onKeyDown?: React.KeyboardEventHandler<HTMLElement>;
   onKeyUp?: React.KeyboardEventHandler<HTMLElement>;
@@ -74,29 +66,46 @@ interface OtherTypographyProps extends BaseTypographyProps {
 // Combined type
 type TypographyProps = LabelTypographyProps | HeadingTypographyProps | OtherTypographyProps;
 
+// Map variants to CSS classes (from globals.css)
 const variantStyles: Record<TypographyVariant, string> = {
-  'body': 'text-body',
-  'nav-active': 'text-nav-active',
-  'nav-inactive': 'text-nav-inactive',
   'title-1': 'text-title-1',
   'title-2': 'text-title-2',
-  'title-3-greeting': 'text-title-3-muted',
-  'title-3-name': 'text-title-3',
-  'input-label': 'text-label',
-  'subtext': 'text-subtext',
-  'status-active': 'text-status-active',
-  'status-inactive': 'text-status-inactive',
-  'status-pending': 'text-status-pending',
+  'title-3': 'text-title-3',
+  'nav-title': 'text-nav-title',
+  'subtitle': 'text-subtitle',
+  'body': 'text-body',
+  'body-medium': 'text-body-medium',
+  'body-small': 'text-body-small',
+  'body-large': 'text-body-large',
+  'caption': 'text-caption',
+  'button': 'text-button',
+};
+
+// Default HTML element for each variant (semantic HTML)
+const defaultElements: Record<TypographyVariant, 'h1' | 'h2' | 'h3' | 'p' | 'span'> = {
+  'title-1': 'h1',
+  'title-2': 'h2',
+  'title-3': 'h3',
+  'nav-title': 'span',
+  'subtitle': 'p',
+  'body': 'p',
+  'body-medium': 'p',
+  'body-small': 'p',
+  'body-large': 'p',
+  'caption': 'span',
+  'button': 'span',
+
 };
 
 export function Typography({
   variant,
-  as = 'p',
+  as,
   className,
   children,
   ...props
 }: TypographyProps) {
-  const Component = as as React.ElementType;
+  // Use provided 'as' or fallback to semantic default
+  const Component = (as || defaultElements[variant]) as React.ElementType;
   
   return (
     <Component className={cn(variantStyles[variant], className)} {...props}>
@@ -104,3 +113,4 @@ export function Typography({
     </Component>
   );
 }
+

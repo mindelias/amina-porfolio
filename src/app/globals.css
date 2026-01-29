@@ -1,6 +1,6 @@
 @font-face {
-  font-family: "Uncut Sans Variable";
-  src: url("/fonts/UncutSans-Variable.ttf") format("truetype");
+  font-family: "Inter Variable";
+  src: url("/fonts/InterVariable.ttf") format("truetype");
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
@@ -15,104 +15,41 @@
    ============================================ */
 
 @theme {
-  /* Color utilities for Tailwind v4 */
-  --color-primary: oklch(54.84% 0.157 163.71); /* #00A859 */
-  --color-primary-foreground: oklch(100% 0 0); /* #FFFFFF */
+  /* ===== COLORS ===== */
 
-  --color-secondary: oklch(94.47% 0.056 163.43); /* #DEFCEE */
-  --color-secondary-foreground: oklch(54.84% 0.157 163.71); /* #00A859 */
+  /* Brand Colors */
+  --color-primary: #ff5020; /* Orange */
+  --color-primary-foreground: #ffffff;
 
-  --color-destructive: oklch(62.8% 0.257 27.33); /* #FF3B30 */
-  --color-destructive-foreground: oklch(100% 0 0); /* #FFFFFF */
+  --color-secondary: #1a2b4a; /* Navy Blue (if needed) */
+  --color-secondary-foreground: #ffffff;
 
-  --color-background: oklch(100% 0 0); /* #FFFFFF */
-  --color-background-muted: oklch(96.48% 0 0); /* #F3F3F3 */
-  --color-foreground: oklch(20.36% 0.012 257.29); /* #1A1B1D */
-  --color-foreground-muted: oklch(8.7% 0 0); /* #0D0D0D */
+  /* Neutral Colors */
+  --color-background: #ffffff;
+  --color-foreground: #1a1b1d; /* Main text */
 
-  --color-muted: oklch(96.48% 0 0); /* #F3F3F3 */
-  --color-muted-foreground: oklch(52.83% 0 0); /* #6A6A6A */
+  --color-muted: #f3f3f3; /* Subtle backgrounds */
+  --color-muted-foreground: #6a6a6a; /* Muted text */
 
-  --color-border: oklch(93.39% 0 0); /* #E6E6E6 */
-  --color-input-border: oklch(86.51% 0 0); /* #D1D1D1 */
+  /* Border & Input */
+  --color-border: #e6e6e6;
+  --color-input: #f9fafb;
 
-  --color-status-active: oklch(38.05% 0.074 163.84); /* #1C5D3D */
-  --color-status-pending: oklch(61.02% 0.156 70.06); /* #E68600 */
-  --color-status-inactive: oklch(52.11% 0.213 22.36); /* #DD1E3D */
-}
+  /* Status Colors (if needed) */
+  --color-success: #00a859;
+  --color-warning: #f59e0b;
+  --color-error: #ef4444;
 
-/* ============================================
-   DESIGN TOKENS - Single Source of Truth
-   These HSL values are for custom CSS usage
-   ============================================ */
+  /* ===== BORDER RADIUS ===== */
+  --radius-sm: 0.375rem; /* 6px */
+  --radius-md: 0.5rem; /* 8px */
+  --radius-lg: 0.75rem; /* 12px */
+  --radius-xl: 1rem; /* 16px */
 
-@layer base {
-  :root {
-    --font-uncut-sans: "Uncut Sans Variable", sans-serif;
-
-    /* ===== COLOR TOKENS (HSL format for custom CSS) ===== */
-
-    /* Primary - Green */
-    --primary: 160 100% 33%; /* #00A859 */
-    --primary-foreground: 0 0% 100%; /* #FFFFFF */
-
-    /* Foreground - Main Text */
-    --foreground: 210 8% 11%; /* #1A1B1D */
-    --foreground-muted: 0 0% 5%; /* #0D0D0D */
-
-    /* Secondary - Light green background */
-    --secondary: 148 88% 93%; /* #DEFCEE */
-    --secondary-foreground: 160 100% 33%; /* #00A859 */
-
-    /* Background */
-    --background: 0 0% 100%; /* #FFFFFF */
-    --background-muted: 0 0% 95%; /* #F3F3F3 */
-
-    /* Destructive - Red */
-    --destructive: 356 100% 60%; /* #FF3B30 */
-    --destructive-foreground: 0 0% 100%; /* #FFFFFF */
-
-    /* Status Colors */
-    --status-active: 155 47% 24%; /* #1C5D3D */
-    --status-pending: 37 100% 45%; /* #E68600 */
-    --status-inactive: 351 77% 49%; /* #DD1E3D */
-
-    /* Border & Input */
-    --border: 0 0% 90%; /* #E6E6E6 */
-    --input: 0 0% 90%; /* #E6E6E6 */
-    --input-border: 0 0% 82%; /* #D1D1D1 */
-
-    /* Card */
-    --card: 0 0% 100%; /* #FFFFFF */
-    --card-foreground: 210 8% 11%; /* #1A1B1D */
-
-    /* Muted - For subtle text and backgrounds */
-    --muted: 0 0% 95%; /* #F3F3F3 */
-    --muted-foreground: 0 0% 42%; /* #6A6A6A */
-
-    /* Accent - For highlights */
-    --accent: 148 88% 93%; /* #DEFCEE */
-    --accent-foreground: 160 100% 33%; /* #00A859 */
-
-    /* ===== RADIUS TOKENS ===== */
-    --radius-sm: 0.25rem; /* 4px */
-    --radius-md: 0.5rem; /* 8px */
-    --radius-lg: 0.75rem; /* 12px */
-    --radius-xl: 1rem; /* 16px */
-
-    /* ===== SHADOW TOKENS ===== */
-    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
-    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
-  }
-
-  /* Dark mode tokens (if needed later) */
-  .dark {
-    --background: 210 8% 11%;
-    --foreground: 0 0% 98%;
-    --primary: 160 100% 40%;
-    /* ... add dark mode colors here */
-  }
+  /* ===== SHADOWS ===== */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
 }
 
 /* ============================================
@@ -120,36 +57,42 @@
    ============================================ */
 
 @layer base {
+  /* Default border color for all elements */
   * {
-    border-color: hsl(var(--border));
+    border-color: var(--color-border);
   }
 
+  /* Body defaults */
   body {
-    background-color: hsl(var(--background));
-    color: hsl(var(--foreground));
-    font-family: "Uncut Sans Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    font-feature-settings: "rlig" 1, "calt" 1;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family:
+      "inter-variable",
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      sans-serif;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
-  /* Custom scrollbar */
-  ::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
-  }
-
-  ::-webkit-scrollbar-track {
-    background-color: hsl(var(--muted));
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background-color: hsl(var(--primary));
+  /* Focus styles for accessibility */
+  *:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
     border-radius: 4px;
   }
 
-  ::-webkit-scrollbar-thumb:hover {
-    background-color: hsl(var(--primary) / 0.8);
+  /* Remove focus outline for mouse users */
+  *:focus:not(:focus-visible) {
+    outline: none;
   }
 }
+
+ 
+
+ 
 
 /* ============================================
    TYPOGRAPHY UTILITIES
@@ -157,121 +100,132 @@
    ============================================ */
 
 @layer components {
-  /* Title 1 - Section headings */
+  /* Title 1 - Hero headings */
   .text-title-1 {
-    color: hsl(var(--foreground));
-    font-family: "Uncut Sans Variable", sans-serif;
-    font-size: 32px;
+    font-family: "inter-variable", sans-serif;
     font-weight: 600;
-    line-height: normal;
+    font-size: 52px;
+    line-height: 100%;
+    letter-spacing: -0.02em; /* -2% */
+    text-align: center;
   }
-  /* Title 2 - Auth pages, main headings */
+  
+  /* Title 2 - Section headings */
   .text-title-2 {
-    color: hsl(var(--foreground-muted));
-    font-family: "Uncut Sans Variable", sans-serif;
-    font-size: 28px;
-    font-weight: 600;
-    line-height: normal;
-    letter-spacing: -0.56px;
-  }
-
-  /* Title 3 - Greetings (muted) - "Hello," */
-  .text-title-3-muted {
-    color: hsl(var(--foreground-muted) / 0.5);
-    font-family: "Uncut Sans Variable", sans-serif;
-    font-size: 24px;
+    font-family: "inter-variable", sans-serif;
     font-weight: 500;
-    line-height: normal;
-  }
-
-  /* Title 3 - Names - "John Italume" */
-  .text-title-3 {
-    color: hsl(var(--foreground-muted));
-    font-family: "Uncut Sans Variable", sans-serif;
-    font-size: 24px;
-    font-weight: 600;
-    line-height: normal;
-  }
-
-  /* Nav Item Active */
-  .text-nav-active {
-    color: hsl(var(--foreground));
-    font-family: "Uncut Sans Variable", sans-serif;
-    font-size: 14px;
-    font-weight: 500;
-    line-height: normal;
-  }
-
-  /* Nav Item Inactive */
-  .text-nav-inactive {
-    color: hsl(var(--foreground) / 0.7);
-    font-family: "Uncut Sans Variable", sans-serif;
-    font-size: 14px;
-    font-weight: 500;
-    line-height: normal;
-  }
-
-  /* Input Label */
-  .text-label {
-    color: hsl(var(--muted-foreground));
-    font-family: "Uncut Sans Variable", sans-serif;
-    font-size: 14px;
-    font-weight: 500;
+    font-size: 40px;
     line-height: 110%;
-    letter-spacing: -0.21px;
+    letter-spacing: -0.02em; /* -2% */
   }
-
-  /* Body - Regular paragraph text */
-  .text-body {
-    color: #1a1b1d;
-    font-family: "Uncut Sans Variable", sans-serif;
-    font-size: 14px;
+  
+  /* Title 3 - Subsection headings */
+  .text-title-3 {
+    font-family: "inter-variable", sans-serif;
+    font-weight: 600;
+    font-size: 24px;
+    line-height: 110%;
+    letter-spacing: -0.02em; /* -2% */
+  }
+  
+  /* Nav Title */
+  .text-nav-title {
+    font-family: "inter-variable", sans-serif;
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 100%;
+    letter-spacing: -0.02em; /* -2% */
+  }
+  
+  /* Subtitle - Descriptions */
+  .text-subtitle {
+    font-family: "inter-variable", sans-serif;
     font-weight: 500;
-    line-height: normal;
-  }
-
-  /* Subtext - Descriptions */
-  .text-subtext {
-    color: hsl(var(--foreground-muted) / 0.5);
-    font-family: "Uncut Sans Variable", sans-serif;
     font-size: 16px;
-    font-weight: 500;
-    line-height: 130%;
+    line-height: 140%;
+    letter-spacing: -0.02em; /* -2% */
   }
-
-  /* Status Badge - Active */
-  .text-status-active {
-    color: hsl(var(--status-active));
-    font-family: "Uncut Sans Variable", sans-serif;
+  
+  /* Body - Regular text */
+  .text-body {
+    font-family: "inter-variable", sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 150%;
+  }
+  
+  /* Body Small - Small text */
+  .text-body-small {
+    font-family: "inter-variable", sans-serif;
+    font-weight: 400;
     font-size: 12px;
-    font-weight: 500;
-    line-height: 20px;
-    text-align: center;
+    line-height: 140%;
   }
-
-  /* Status Badge - Pending */
-  .text-status-pending {
-    color: hsl(var(--status-pending));
-    font-family: "Inter Variable", sans-serif;
+  
+  /* Body Large - Large text */
+  .text-body-large {
+    font-family: "inter-variable", sans-serif;
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 150%;
+  }
+  
+  /* Body Medium - For emphasis */
+  .text-body-medium {
+    font-family: "inter-variable", sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 150%;
+  }
+  
+  /* Caption - Small text */
+  .text-caption {
+    font-family: "inter-variable", sans-serif;
+    font-weight: 400;
     font-size: 12px;
-    font-weight: 500;
-    line-height: 20px;
-    text-align: center;
+    line-height: 140%;
   }
-
-  /* Status Badge - Inactive */
-  .text-status-inactive {
-    color: hsl(var(--status-inactive));
-    font-family: "Uncut Sans Variable", sans-serif;
-    font-size: 12px;
-    font-weight: 500;
-    line-height: 20px;
-    text-align: center;
+  
+  /* Button Text */
+  .text-button {
+    font-family: "inter-variable", sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 100%;
+    letter-spacing: -0.01em;
   }
+}
 
-  /* ===== BUTTON VARIANTS ===== */
+/* ============================================
+   COMPONENT UTILITIES
+   ============================================ */
 
-  /* Button Base - Common styles for all buttons */
+@layer utilities {
+  /* Smooth scrolling */
+  .scroll-smooth {
+    scroll-behavior: smooth;
+  }
+  
+  /* Container max-width */
+  .container-custom {
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  
+  /* Text gradient (for fancy titles) */
+  .text-gradient {
+    background: linear-gradient(135deg, var(--color-primary) 0%, #FF8566 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+
+/* Button Base - Common styles for all buttons */
   .btn-base {
     display: inline-flex;
     align-items: center;
@@ -282,7 +236,7 @@
   }
 
   .btn-base:focus-visible {
-    outline: 2px solid hsl(var(--primary));
+    outline: 2px solid var(--color-primary);
     outline-offset: 2px;
   }
 
@@ -293,107 +247,44 @@
 
   /* Primary Button - Green */
   .btn-primary {
-    background-color: hsl(var(--primary));
-    color: hsl(var(--primary-foreground));
+    background-color: var(--color-primary);
+    color: var(--color-primary-foreground);
   }
 
   .btn-primary:hover:not(:disabled) {
-    background-color: hsl(var(--primary) / 0.9);
+    background-color: var(--color-primary);
+    opacity: 0.9;
   }
 
   .btn-primary:active:not(:disabled) {
-    background-color: hsl(var(--primary) / 0.8);
+    background-color: var(--color-primary) / 0.8;
   }
+/* ============================================
+   RESPONSIVE ADJUSTMENTS
+   ============================================ */
 
-  /* Secondary Button - Light green */
-  .btn-secondary {
-    background-color: hsl(var(--secondary));
-    color: hsl(var(--secondary-foreground));
+@media (max-width: 768px) {
+  /* Scale down typography on mobile */
+  .text-title-1 {
+    font-size: 36px;
   }
-
-  .btn-secondary:hover:not(:disabled) {
-    background-color: hsl(var(--secondary) / 0.8);
+  
+  .text-title-2 {
+    font-size: 28px;
   }
-
-  .btn-secondary:active:not(:disabled) {
-    background-color: hsl(var(--secondary) / 0.7);
-  }
-
-  /* Destructive Button - Red */
-  .btn-destructive {
-    background-color: hsl(var(--destructive));
-    color: hsl(var(--destructive-foreground));
-  }
-
-  .btn-destructive:hover:not(:disabled) {
-    background-color: hsl(var(--destructive) / 0.9);
-  }
-
-  .btn-destructive:active:not(:disabled) {
-    background-color: hsl(var(--destructive) / 0.8);
-  }
-
-  /* Outline Button - Border only */
-  .btn-outline {
-    background-color: transparent;
-    border: 2px solid hsl(var(--input-border));
-    color: hsl(var(--foreground));
-  }
-
-  .btn-outline:hover:not(:disabled) {
-    background-color: hsl(var(--accent));
-    color: hsl(var(--accent-foreground));
-  }
-
-  .btn-outline:active:not(:disabled) {
-    background-color: hsl(var(--accent) / 0.8);
-  }
-
-  .btn-outline:focus-visible {
-    outline-color: hsl(var(--primary));
-    border-color: hsl(var(--primary));
-  }
-
-  /* Ghost Button - No background */
-  .btn-ghost {
-    background-color: transparent;
-    color: hsl(var(--foreground));
-  }
-
-  .btn-ghost:hover:not(:disabled) {
-    background-color: hsl(var(--accent));
-    color: hsl(var(--accent-foreground));
-  }
-
-  .btn-ghost:active:not(:disabled) {
-    background-color: hsl(var(--accent) / 0.8);
+  
+  .text-title-3 {
+    font-size: 20px;
   }
 }
 
-/* ============================================
-   COMPONENT UTILITIES
-   ============================================ */
-
-@layer utilities {
-  /* Background variants */
-  .bg-nav-item {
-    background-color: hsl(var(--background-muted));
+@media (min-width: 1920px) {
+  /* Scale up on large screens */
+  .text-title-1 {
+    font-size: 64px;
   }
-
-  .bg-light-green {
-    background-color: hsl(var(--secondary));
-  }
-
-  /* Text with opacity (e.g., text-foreground/70) */
-  .text-foreground\/70 {
-    color: hsl(var(--foreground) / 0.7);
-  }
-
-  .text-foreground\/80 {
-    color: hsl(var(--foreground) / 0.8);
-  }
-
-  .text-foreground\/50 {
-    color: hsl(var(--foreground) / 0.5);
+  
+  .text-title-2 {
+    font-size: 48px;
   }
 }

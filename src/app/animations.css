@@ -1,0 +1,230 @@
+/* animations.css - Custom animations for IDEA8LAB */
+
+/* ============================================
+   AUTO-SCROLL ANIMATION
+   For logo carousels and project showcases
+   ============================================ */
+
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+     
+    /* transform: translateX(calc(-50%)); */
+    transform: translateX(-3868px);
+  }
+}
+
+/* Default scroll - for client logos (30s) */
+.animate-scroll {
+  animation: scroll 30s linear infinite;
+}
+
+/* Slow scroll - for hero project cards (60s) */
+.animate-scroll-slow {
+  animation: scroll 60s linear infinite;
+}
+
+/* Fast scroll variant (10s) */
+.animate-scroll-fast {
+  animation: scroll   10s linear infinite;
+}
+
+/* Pause on hover (optional) */
+.animate-scroll:hover,
+.animate-scroll-slow:hover,
+.animate-scroll-fast:hover {
+  animation-play-state: paused;
+}
+
+/* ============================================
+   FADE-IN ANIMATIONS
+   For section reveals on scroll
+   ============================================ */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
+/* ============================================
+   SLIDE-UP ANIMATION
+   For cards and project items
+   ============================================ */
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slideUp 0.8s ease-out forwards;
+}
+
+/* Staggered delays for multiple items */
+.animate-slide-up-1 {
+  animation-delay: 0.1s;
+}
+
+.animate-slide-up-2 {
+  animation-delay: 0.2s;
+}
+
+.animate-slide-up-3 {
+  animation-delay: 0.3s;
+}
+
+.animate-slide-up-4 {
+  animation-delay: 0.4s;
+}
+
+@keyframes scroll-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-scroll-left {
+  animation: scroll-left 30s linear infinite;
+}
+
+/* Scroll RIGHT (Row 2) */
+@keyframes scroll-right {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.animate-scroll-right {
+  animation: scroll-right 30s linear infinite;
+}
+
+/* Pause on hover (optional) */
+.animate-scroll-left:hover,
+.animate-scroll-right:hover {
+  animation-play-state: paused;
+}
+
+/* ============================================
+   PULSE ANIMATION
+   For CTAs and important buttons
+   ============================================ */
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.animate-pulse-subtle {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* ============================================
+   SHIMMER EFFECT
+   For loading states and placeholders
+   ============================================ */
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    #f0f0f0 0%,
+    #e0e0e0 50%,
+    #f0f0f0 100%
+  );
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite linear;
+}
+
+/* ============================================
+   ACCORDION EXPAND/COLLAPSE
+   For FAQ section
+   ============================================ */
+
+@keyframes expand {
+  from {
+    max-height: 0;
+    opacity: 0;
+  }
+  to {
+    max-height: 500px;
+    opacity: 1;
+  }
+}
+
+@keyframes collapse {
+  from {
+    max-height: 500px;
+    opacity: 1;
+  }
+  to {
+    max-height: 0;
+    opacity: 0;
+  }
+}
+
+.animate-expand {
+  animation: expand 0.3s ease-out forwards;
+}
+
+.animate-collapse {
+  animation: collapse 0.3s ease-out forwards;
+}
+
+/* ============================================
+   SMOOTH SCROLLING
+   ============================================ */
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* ============================================
+   PERFORMANCE OPTIMIZATIONS
+   ============================================ */
+
+/* Force GPU acceleration for animations */
+.animate-scroll,
+.animate-scroll-slow,
+.animate-scroll-fast,
+.animate-fade-in,
+.animate-slide-up {
+  will-change: transform;
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
