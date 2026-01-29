@@ -14,7 +14,8 @@ type TypographyVariant =
   | 'body-large'   // 20px, 400
   | 'body-medium'  // 14px, 500 - Emphasis text
   | 'caption'      // 12px, 400 - Small text
-  | 'button';      // 14px, 600 - Button text
+  | 'button'   // 14px, 600 - Button text
+  | 'input-label' // 
 
 // Base props
 interface BaseTypographyProps {
@@ -79,10 +80,11 @@ const variantStyles: Record<TypographyVariant, string> = {
   'body-large': 'text-body-large',
   'caption': 'text-caption',
   'button': 'text-button',
+  'input-label': 'text-label'
 };
 
 // Default HTML element for each variant (semantic HTML)
-const defaultElements: Record<TypographyVariant, 'h1' | 'h2' | 'h3' | 'p' | 'span'> = {
+const defaultElements: Record<TypographyVariant, 'h1' | 'h2' | 'h3' | 'p' | 'span' | 'label'> = {
   'title-1': 'h1',
   'title-2': 'h2',
   'title-3': 'h3',
@@ -94,6 +96,7 @@ const defaultElements: Record<TypographyVariant, 'h1' | 'h2' | 'h3' | 'p' | 'spa
   'body-large': 'p',
   'caption': 'span',
   'button': 'span',
+  'input-label': 'label'
 
 };
 
