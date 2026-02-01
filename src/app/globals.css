@@ -249,6 +249,7 @@
     font-weight: 500;
     transition: all 0.2s ease-in-out;
     outline: none;
+    cursor: pointer;
   }
 
   .btn-base:focus-visible {

@@ -61,7 +61,7 @@ export function FAQSection() {
               </Button>
             </a>
             <Typography variant="body" className="text-muted-foreground">
-              or email us <strong>info@idea8lab.com</strong>
+              or email us at <strong>info@idea8lab.com</strong> or call <strong>+234 706 649 4735</strong>
             </Typography>
           </div>
 

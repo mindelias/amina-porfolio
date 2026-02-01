@@ -23,7 +23,13 @@ export function Navigation() {
         <div className="flex items-center justify-between">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2">
-            <Image src="/images/idea8-logo.svg" alt="IDEA8LAB" width={180} height={180} className="object-contain" />
+            <Image
+              src="/images/idea8-logo.svg"
+              alt="IDEA8LAB"
+              width={180}
+              height={180}
+              className="object-contain w-32 md:w-40 lg:w-44 h-auto"
+            />
           </Link>
 
           {/* Desktop Navigation */}
@@ -40,9 +46,7 @@ export function Navigation() {
           {/* CTA Button */}
           <div className="flex items-center gap-4">
             <a href="#cta" className="hidden md:block">
-              <Button variant="primary">
-                Book an intro call
-              </Button>
+              <Button variant="primary">Book an intro call</Button>
             </a>
 
             {/* Mobile Menu Toggle */}
