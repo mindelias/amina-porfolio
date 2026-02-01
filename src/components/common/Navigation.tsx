@@ -47,7 +47,8 @@ export function Navigation() {
             <Button
               variant="primary"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="block md:hidden! p-2"
+              className="block md:hidden!  rounded-md"
+              size="sm"
               aria-label="Toggle menu"
             >
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">

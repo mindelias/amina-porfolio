@@ -21,7 +21,7 @@ const projects = [
 
 export function ProjectsSection() {
   return (
-    <section className="py-20 px-4 bg-background">
+    <section className="py-12 md:py-20 px-4 bg-background">
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
         <div className="mb-16">
