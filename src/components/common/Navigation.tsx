@@ -39,9 +39,11 @@ export function Navigation() {
 
           {/* CTA Button */}
           <div className="flex items-center gap-4">
-            <button className="btn-primary px-6 py-3 rounded-full hidden md:block">
-              <Typography variant="button">Book an intro call</Typography>
-            </button>
+            <a href="#cta" className="hidden md:block">
+              <Button variant="primary">
+                Book an intro call
+              </Button>
+            </a>
 
             {/* Mobile Menu Toggle */}
             <Button
@@ -78,9 +80,11 @@ export function Navigation() {
                 </li>
               ))}
               <li className="pt-4">
-                <button className="w-full btn-primary py-3 rounded-full">
-                  <Typography variant="button">Book an intro call</Typography>
-                </button>
+                <a href="#cta">
+                  <Button variant="primary" className="w-full">
+                    <Typography variant="button">Book an intro call</Typography>
+                  </Button>
+                </a>
               </li>
             </ul>
           </div>

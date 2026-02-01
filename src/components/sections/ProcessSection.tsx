@@ -38,9 +38,11 @@ export function ProcessSection() {
               Our three-step process keeps you informed and involved at every stage, ensuring the final result meets
               your goals and resonates with your audience.
             </Typography>
-            <Button variant="primary" size="lg" className="w-full md:w-45">
-              Book a call
-            </Button>
+            <a href="#cta">
+              <Button variant="primary" size="lg" className="w-full md:w-45">
+                Book a call
+              </Button>
+            </a>
           </div>
 
           {/* Right Side - Steps */}

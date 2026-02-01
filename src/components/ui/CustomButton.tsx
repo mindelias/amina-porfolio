@@ -41,8 +41,8 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     // Size styles
     const sizes = {
       sm: "h-9 px-3 text-sm rounded-full",
-      md: "h-11 px-6 text-base rounded-full",
-      lg: "h-12 px-8 text-lg rounded-full",
+      md: "h-14 px-6 text-base rounded-full",
+      lg: "h-16 px-8 text-lg rounded-full",
     };
 
     return (

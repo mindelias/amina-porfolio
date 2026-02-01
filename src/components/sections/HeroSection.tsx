@@ -4,7 +4,7 @@
 import Image from "next/image";
 import { Typography } from "../ui/Typography";
 import { Button } from "../ui/CustomButton";
-
+import Link from "next/link";
 const projects = [
    {
     imageSrc: "/images/projects/zero-ai-lp.svg",
@@ -87,13 +87,15 @@ export function HeroSection() {
 
         {/* CTA Buttons */}
         <div className="w-full md:max-w-2xl mx-auto flex flex-col sm:flex-row gap-4 justify-center items-center mb-16">
+          <a href="#cta"> 
           <Button variant="primary" size="lg" className="min-w-50">
             <Typography variant="button">Book an intro call</Typography>
           </Button>
+          </a>
 
-          <Button variant="outline" size="lg" className="min-w-50  ">
-            <Typography variant="button">View our services</Typography>
-          </Button>
+          <Typography variant="button" as="a" href="#services" className="border-primary border text-primary p-4 rounded-full flex items-center min-w-50 justify-center hover:bg-primary/10 transition-colors"> 
+             View our services 
+          </Typography>
            
         </div>
 

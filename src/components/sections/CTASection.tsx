@@ -1,10 +1,24 @@
 // components/sections/CTASection.tsx
 "use client";
 
+import { useEffect } from "react";
 import { Typography } from "../ui/Typography";
 import Image from "next/image";
+import { APP_CONFIG } from "@/lib/constants";
 
 export function CTASection() {
+  useEffect(() => {
+    // Load Calendly widget script
+    const script = document.createElement("script");
+    script.src = "https://assets.calendly.com/assets/external/widget.js";
+    script.async = true;
+    document.body.appendChild(script);
+
+    return () => {
+      // Cleanup script on unmount
+      document.body.removeChild(script);
+    };
+  }, []);
   return (
     <section className="relative py-20 px-4 bg-primary overflow-hidden" id="cta">
       {/* Background Pattern (optional) */}
@@ -27,53 +41,15 @@ export function CTASection() {
             <Typography variant="button">Book an intro call</Typography>
           </button>
         </div>
-
-        {/* Calendar Widget Placeholder */}
+        {/* Calendly Embed Container */}
         <div className="max-w-4xl mx-auto">
-          <div className="flex justify-center min-h-100"> 
-
-          <Image src={"/images/calendly-image.svg"} alt="calendly"  width={1000} height={1000} />
+          <div className="bg-white rounded-3xl shadow-2xl overflow-hidden">
+            <div
+              className="calendly-inline-widget"
+              data-url={`${APP_CONFIG.CALENDLY_LINK}?hide_gdpr_banner=1&primary_color=ff5020`}
+              style={{ minWidth: "320px", height: "700px" }}
+            />
           </div>
-          {/* <div className="bg-white rounded-3xl shadow-2xl p-8 lg:p-12">
-            {/* Calendar Embed Container */}
-          {/* <div id="calendly-embed" className="min-h-[600px]">
-              {/* 
-                REPLACE THIS WITH YOUR ACTUAL CALENDAR WIDGET
-                
-                Popular calendar options:
-                1. Calendly: https://calendly.com
-                2. Cal.com: https://cal.com
-                3. TidyCal: https://tidycal.com
-                
-                Example Calendly Embed:
-                <div 
-                  className="calendly-inline-widget" 
-                  data-url="https://calendly.com/your-link"
-                  style={{ minWidth: '320px', height: '700px' }}
-                />
-                
-                Don't forget to add the Calendly script to your layout:
-                <script src="https://assets.calendly.com/assets/external/widget.js" async />
-              */}
-
-          {/* Placeholder Content */}
-
-          {/*
-               
-
-              <div className="flex flex-col items-center justify-center h-full text-center">
-                <div className="w-32 h-32 mb-6 rounded-full bg-muted flex items-center justify-center">
-                  <span className="text-6xl">📅</span>
-                </div>
-                <Typography variant="title-3" className="mb-3">
-                  Calendar Widget Goes Here
-                </Typography>
-                <Typography variant="body" className="text-muted-foreground max-w-md">
-                  Replace this section with your Calendly, Cal.com, or TidyCal embed code.
-                </Typography>
-              </div>
-            </div> 
-          </div> */}
         </div>
       </div>
     </section>

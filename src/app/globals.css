@@ -283,8 +283,8 @@
   }
 
   .btn-outline:hover:not(:disabled) {
-    background-color: var(--color-accent);
-    color: var(--color-accent-foreground);
+    background-color: color-mix(in oklab, var(--color-primary) /* #ff5020 */ 10%, transparent);
+     
   }
 
   .btn-outline:active:not(:disabled) {
@@ -389,6 +389,6 @@
   .btn-primary,
   .btn-secondary {
     font-size: 14px;
-    padding: 0.875rem 1.5rem;
+    /* padding: 0.875rem 1.5rem; */
   }
 }

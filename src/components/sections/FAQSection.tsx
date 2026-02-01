@@ -1,39 +1,45 @@
 // components/sections/FAQSection.tsx
-'use client'
+"use client";
 
-import { useState } from 'react'
-import { Typography } from '../ui/Typography'
+import { useState } from "react";
+import { Typography } from "../ui/Typography";
+import { Button } from "../ui/CustomButton";
 
 const faqs = [
   {
-    question: 'How fast can I see results?',
-    answer: '2-8 weeks from strategy session to launch-ready. we work backwards from your deadline.',
+    question: "How fast can I see results?",
+    answer: "2-8 weeks from strategy session to launch-ready. we work backwards from your deadline.",
   },
   {
-    question: 'What makes you different from other agencies?',
-    answer: 'We focus on speed without compromising quality. Unlike traditional agencies with 6-month timelines, we deliver in 4-8 weeks. We act as your tech co-founder, not just a vendor.',
+    question: "What makes you different from other agencies?",
+    answer:
+      "We focus on speed without compromising quality. Unlike traditional agencies with 6-month timelines, we deliver in 4-8 weeks. We act as your tech co-founder, not just a vendor.",
   },
   {
-    question: 'What do you need to start working together?',
-    answer: 'Just a clear understanding of your goals and requirements. We handle everything from strategy to deployment, including hosting setup, domain configuration, and ongoing support.',
+    question: "What do you need to start working together?",
+    answer:
+      "Just a clear understanding of your goals and requirements. We handle everything from strategy to deployment, including hosting setup, domain configuration, and ongoing support.",
   },
   {
-    question: 'Can you start right away?',
-    answer: 'In most cases, yes! After our initial discovery call, we can typically begin work within 1-2 weeks. Our streamlined process allows us to onboard quickly while maintaining quality.',
+    question: "Can you start right away?",
+    answer:
+      "In most cases, yes! After our initial discovery call, we can typically begin work within 1-2 weeks. Our streamlined process allows us to onboard quickly while maintaining quality.",
   },
   {
-    question: 'How do you price?',
-    answer: 'We offer two models: One-off projects (Foundation Package) starting at $15K-25K, and Monthly Retainers (Growth Package) for ongoing work. Pricing depends on scope and complexity.',
+    question: "How do you price?",
+    answer:
+      "We offer two models: One-off projects (Foundation Package) starting at $15K-25K, and Monthly Retainers (Growth Package) for ongoing work. Pricing depends on scope and complexity.",
   },
   {
-    question: 'How do you communicate and manage work?',
-    answer: 'We use Slack for async communication and hold weekly planning calls. You get access to our project management dashboard for real-time progress updates. Response time is typically under 24 hours.',
+    question: "How do you communicate and manage work?",
+    answer:
+      "We use Slack for async communication and hold weekly planning calls. You get access to our project management dashboard for real-time progress updates. Response time is typically under 24 hours.",
   },
-]
+];
 
 export function FAQSection() {
-  const [openIndex, setOpenIndex] = useState<number | null>(0) // First FAQ open by default
-  
+  const [openIndex, setOpenIndex] = useState<number | null>(0); // First FAQ open by default
+
   return (
     <section className="py-20 px-4 bg-muted/30" id="faqs">
       <div className="max-w-7xl mx-auto">
@@ -49,14 +55,16 @@ export function FAQSection() {
             <Typography variant="body" className="text-muted-foreground mb-8">
               Still have some unanswered questions? Get in contact with us.
             </Typography>
-            <button className="btn-primary px-8 py-4 rounded-full mb-6">
-              <Typography variant="button">Book a call</Typography>
-            </button>
+            <a href="#cta">
+              <Button variant="primary" className="min-w-50 mb-6">
+                <Typography variant="button">Book a call</Typography>
+              </Button>
+            </a>
             <Typography variant="body" className="text-muted-foreground">
-              or email us  <strong>info@idea8lab.com</strong>
+              or email us <strong>info@idea8lab.com</strong>
             </Typography>
           </div>
-          
+
           {/* Right Side - Accordion */}
           <div className="space-y-4">
             {faqs.map((faq, index) => (
@@ -72,17 +80,17 @@ export function FAQSection() {
         </div>
       </div>
     </section>
-  )
+  );
 }
 
 /**
  * FAQ Item Component with Accordion
  */
 interface FAQItemProps {
-  question: string
-  answer: string
-  isOpen: boolean
-  onToggle: () => void
+  question: string;
+  answer: string;
+  isOpen: boolean;
+  onToggle: () => void;
 }
 
 function FAQItem({ question, answer, isOpen, onToggle }: FAQItemProps) {
@@ -97,19 +105,13 @@ function FAQItem({ question, answer, isOpen, onToggle }: FAQItemProps) {
         <Typography variant="body-large" className="pr-4 font-semibold!">
           {question}
         </Typography>
-        <span
-          className={`text-primary text-2xl shrink-0 transition-transform ${
-            isOpen ? 'rotate-45' : ''
-          }`}
-        >
-          +
-        </span>
+        <span className={`text-primary text-2xl shrink-0 transition-transform ${isOpen ? "rotate-45" : ""}`}>+</span>
       </button>
-      
+
       {/* Answer (Collapsible) */}
       <div
         className={`overflow-hidden transition-all duration-300 ${
-          isOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
+          isOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
         }`}
       >
         <div className="px-6 pb-6 border-t border-muted-foreground/10">
@@ -119,5 +121,5 @@ function FAQItem({ question, answer, isOpen, onToggle }: FAQItemProps) {
         </div>
       </div>
     </div>
-  )
+  );
 }

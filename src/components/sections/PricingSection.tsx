@@ -1,6 +1,7 @@
 // components/sections/PricingSection.tsx
 "use client";
 
+import { Button } from "../ui/CustomButton";
 import { Typography } from "../ui/Typography";
 
 const packages = [
@@ -55,11 +56,13 @@ export function PricingSection() {
           <Typography variant="body-large" className="mb-2">
             Not sure which is right? We&apos;ll recommend the best fit on the call.
           </Typography>
-          <button className="text-primary hover:underline">
-            <Typography variant="body-large" className="font-semibold">
-              Book a call
-            </Typography>
-          </button>
+          <a href="#cta">
+            <button className="text-primary hover:underline">
+              <Typography variant="body-large" className="font-semibold">
+                Book a call
+              </Typography>
+            </button>
+          </a>
         </div>
       </div>
     </section>
@@ -121,19 +124,11 @@ function PricingCard({ badge, title, description, bgColor = "bg-muted/50", featu
       </div>
 
       {/* CTA Button */}
-      <button className="w-full btn-primary py-4 rounded-full mt-auto">
-        <Typography variant="button">Book an intro call</Typography>
-      </button>
+      <a href="#cta">
+        <Button className="w-full   mt-auto">
+          <Typography variant="button">Book an intro call</Typography>
+        </Button>
+      </a>
     </div>
   );
 }
-
-/**
- * Design Notes:
- * - Two equal-width cards side by side
- * - Black badge labels at top
- * - Checkmark list with primary color
- * - Full-width CTA buttons
- * - Hover effect with subtle border
- * - Responsive: stacks on mobile
- */

@@ -3,6 +3,7 @@
 
 import Image from 'next/image'
 import { Typography } from '../ui/Typography'
+import { Button } from '../ui/CustomButton'
 
 const projects = [
   {
@@ -42,9 +43,9 @@ export function ProjectsSection() {
         
         {/* View More Button */}
         <div className="text-center">
-          <button className="btn-secondary px-8 py-4 rounded-full border-2 border-primary text-primary hover:bg-primary/5">
+          <Button variant="outline" className="min-w-50">
             <Typography variant="button">View more work</Typography>
-          </button>
+          </Button>
         </div>
       </div>
     </section>
