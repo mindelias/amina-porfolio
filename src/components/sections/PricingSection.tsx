@@ -34,7 +34,7 @@ const packages = [
 
 export function PricingSection() {
   return (
-    <section className="py-20 px-4 bg-background">
+    <section className="py-20 px-4 bg-background" id="pricing">
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
         <div className="mb-16">

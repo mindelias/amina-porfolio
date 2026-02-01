@@ -6,7 +6,7 @@ import { Typography } from "../ui/Typography"
 
 export function AboutSection() {
   return (
-    <section className="py-20 px-4 bg-muted/30">
+    <section className="py-20 px-4 bg-muted/30" id="about">
       <div className="max-w-7xl mx-auto">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           {/* Left Side - Testimonial */}

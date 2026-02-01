@@ -6,7 +6,7 @@ import Image from "next/image";
 
 export function CTASection() {
   return (
-    <section className="relative py-20 px-4 bg-primary overflow-hidden">
+    <section className="relative py-20 px-4 bg-primary overflow-hidden" id="cta">
       {/* Background Pattern (optional) */}
       <div className="absolute inset-0 opacity-10">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.1),transparent_50%)]" />

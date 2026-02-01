@@ -63,7 +63,7 @@ interface ProjectCardProps {
 
 function ProjectCard({ title, tags, imageSrc, bgColor }: ProjectCardProps) {
   return (
-    <div className={`rounded-3xl overflow-hidden shadow-lg hover:shadow-xl transition-all group ${bgColor}`}>
+    <div className={`rounded-3xl overflow-hidden shadow-lg hover:shadow-xl transition-all group ${bgColor}`} id="projects">
       {/* Image Container */}
       <div className="relative h-[400px] overflow-hidden">
         <Image

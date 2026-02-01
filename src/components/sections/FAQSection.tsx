@@ -35,7 +35,7 @@ export function FAQSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0) // First FAQ open by default
   
   return (
-    <section className="py-20 px-4 bg-muted/30">
+    <section className="py-20 px-4 bg-muted/30" id="faqs">
       <div className="max-w-7xl mx-auto">
         <div className="grid lg:grid-cols-2 gap-16">
           {/* Left Side - Header */}

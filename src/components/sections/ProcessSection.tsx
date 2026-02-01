@@ -28,7 +28,7 @@ export function ProcessSection() {
       <div className="max-w-7xl mx-auto">
         <div className="grid lg:grid-cols-2 gap-16 items-start">
           {/* Left Side - Heading */}
-          <div className="sticky top-24">
+          <div className="lg:sticky lg:top-24">
             <Typography variant="title-2" as="h2" className="mb-6 leading-tight">
               Our streamlined process for lasting results
             </Typography>
@@ -63,7 +63,7 @@ interface ProcessStepProps {
 
 function ProcessStep({ number, title, description }: ProcessStepProps) {
   return (
-    <div className="flex gap-6 group border-t pt-8">
+    <div className="flex gap-6 group border-t pt-8" data-aos="fade-up" data-aos-delay="100" id="process"> 
       {/* Number Badge */}
       <div className="shrink-0">
         <div className="w-10 h-10 rounded-full border-2 border-muted-foreground/20 flex items-center justify-center bg-background group-hover:border-primary group-hover:text-primary transition-colors">
@@ -86,10 +86,4 @@ function ProcessStep({ number, title, description }: ProcessStepProps) {
   )
 }
 
-/**
- * Design Notes:
- * - Two-column layout: sticky heading on left, steps on right
- * - Numbers in circular badges
- * - Hover effect changes border color to primary
- * - Responsive: stacks vertically on mobile
- */
+ 

@@ -7,7 +7,7 @@ import { Typography } from "../ui/Typography";
  
 export function ServicesSection() {
   return (
-    <section className="py-20 px-4 bg-background">
+    <section className="py-20 px-4 bg-background" id="services">
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
         <div className="text-center mb-16 max-w-3xl mx-auto">
