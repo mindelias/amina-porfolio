@@ -41,12 +41,12 @@ export function ProjectsSection() {
           ))}
         </div>
         
-        {/* View More Button */}
-        <div className="text-center">
+        {/* TODO: View More Button */}
+        {/* <div className="text-center">
           <Button variant="outline" className="min-w-50">
             <Typography variant="button">View more work</Typography>
           </Button>
-        </div>
+        </div> */}
       </div>
     </section>
   )
