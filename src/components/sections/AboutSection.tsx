@@ -1,10 +1,39 @@
 // components/sections/AboutSection.tsx
 'use client'
 
+import { useEffect, useState } from "react"
 import { Typography } from "../ui/Typography"
 
 
+const testimonials = [
+  {
+    quote: "The technical execution on this project was exceptional.",
+    name: "Peter Tolulope Fajemisin",
+    title: "Founder & Director - Ileero Pay"
+  },
+  {
+    quote: "IDEA8LAB delivered our mobile app ahead of schedule with incredible attention to detail.",
+    name: "Sarah Chen",
+    title: "CTO - TechFlow Solutions"
+  },
+  {
+    quote: "Their expertise in AI integration transformed our customer support system completely.",
+    name: "Isreal Alagbe",
+    title: "Head of Engineering - Zero AI"
+  }
+]
+
+
 export function AboutSection() {
+  const [currentIndex, setCurrentIndex] = useState(0)
+
+  useEffect(() => {
+      const interval = setInterval(() => {
+        setCurrentIndex((prev) => (prev + 1) % testimonials.length)
+      }, 5000)
+  
+      return () => clearInterval(interval)
+    }, [])
   return (
     <section className="py-20 px-4 bg-muted/30" id="about">
       <div className="max-w-7xl mx-auto">
@@ -43,12 +72,3 @@ export function AboutSection() {
     </section>
   )
 }
-
-/**
- * Design Notes:
- * - Two-column layout on desktop
- * - Stacks vertically on mobile
- * - Orange accent on "Idea8lab"
- * - Subtle background (muted/30)
- * - Large readable text (title-2 = 40px)
- */

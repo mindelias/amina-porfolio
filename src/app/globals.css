@@ -214,6 +214,13 @@
   .scroll-smooth {
     scroll-behavior: smooth;
   }
+  .no-scrollbar {
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera*/
+  }
   
   /* Container max-width */
   .container-custom {
@@ -268,32 +275,120 @@
   .btn-primary:active:not(:disabled) {
     background-color: var(--color-primary) / 0.8;
   }
+
+  .btn-outline {
+    background-color: transparent;
+    border: 1px solid var(--color-primary);
+    color: var(--color-primary);
+  }
+
+  .btn-outline:hover:not(:disabled) {
+    background-color: var(--color-accent);
+    color: var(--color-accent-foreground);
+  }
+
+  .btn-outline:active:not(:disabled) {
+    background-color: var(--color-accent) / 0.8;
+  }
+
+  .btn-outline:focus-visible {
+    outline-color: var(--color-primary);
+    border-color: var(--color-primary);
+  }
 /* ============================================
    RESPONSIVE ADJUSTMENTS
    ============================================ */
 
-@media (max-width: 768px) {
-  /* Scale down typography on mobile */
+@media (max-width: 380px) {
+  .text-title-1 {
+    font-size: 28px;
+    line-height: 110%;
+  }
+  
+  .text-title-2 {
+    font-size: 24px;
+    line-height: 120%;
+  }
+  
+  .text-title-3 {
+    font-size: 18px;
+  }
+  
+  .text-body-large {
+    font-size: 16px;
+  }
+  
+  .text-nav-title {
+    font-size: 16px;
+  }
+}
+
+/* Mobile phones (380px - 768px) - Most smartphones */
+@media (min-width: 380px) and (max-width: 768px) {
   .text-title-1 {
     font-size: 36px;
+    line-height: 110%;
   }
   
   .text-title-2 {
     font-size: 28px;
+    line-height: 120%;
   }
   
   .text-title-3 {
     font-size: 20px;
   }
+  
+  .text-body-large {
+    font-size: 18px;
+  }
 }
 
+/* Tablets (768px - 1024px) */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .text-title-1 {
+    font-size: 44px;
+  }
+  
+  .text-title-2 {
+    font-size: 36px;
+  }
+  
+  .text-title-3 {
+    font-size: 22px;
+  }
+}
+
+/* Large screens (1920px+) */
 @media (min-width: 1920px) {
-  /* Scale up on large screens */
   .text-title-1 {
     font-size: 64px;
   }
   
   .text-title-2 {
     font-size: 48px;
+  }
+  
+  .text-title-3 {
+    font-size: 28px;
+  }
+}
+
+/* Container padding adjustments */
+@media (max-width: 640px) {
+  .container-custom {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  
+   
+}
+
+/* Button sizing on mobile */
+@media (max-width: 768px) {
+  .btn-primary,
+  .btn-secondary {
+    font-size: 14px;
+    padding: 0.875rem 1.5rem;
   }
 }

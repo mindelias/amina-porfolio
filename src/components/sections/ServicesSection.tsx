@@ -46,8 +46,8 @@ interface ServiceCardProps {
 function ServiceCard({ imageSrc, alt, colSpan }: ServiceCardProps) {
   return (
     <div className={`${colSpan} rounded-3xl overflow-hidden`}>
-      <div className="relative w-full h-90 ">
-        <Image src={imageSrc} alt={alt} fill className="object-contain" sizes="(max-width: 1024px) 100vw, 66vw" />
+      <div className="relative w-full h-60 md:h-90 ">
+        <Image src={imageSrc} alt={alt} fill className="object-cover md:object-contain" sizes="(max-width: 1024px) 100vw, 66vw" />
       </div>
     </div>
   );
@@ -73,7 +73,7 @@ function APIIntegrationsCard() {
   const row2Icons = apiIcons.slice(6, 12);
 
   return (
-    <div className="lg:col-span-1 rounded-3xl overflow-hidden bg-primary relative h-90">
+    <div className="lg:col-span-1 rounded-3xl overflow-hidden bg-primary relative  h-60 md:h-90">
       <div className="absolute top-0 left-0 right-0 p-6 lg:p-8 z-10">
         <Typography variant="title-3"  className=" text-white!  mb-2">
           API integrations

@@ -3,6 +3,7 @@
 
 import Image from "next/image";
 import { Typography } from "../ui/Typography";
+import { Button } from "../ui/CustomButton";
 
 const projects = [
    {
@@ -63,16 +64,16 @@ const projects = [
 
 export function HeroSection() {
   return (
-    <section className="relative pt-32 pb-20 px-6 ">
+    <section className="relative  pt-16! md:pt-32 pb-8 md:pb-20 px-6 ">
       {/* Content Container */}
       <div className="max-w-full mx-auto text-center">
         {/* Main Heading */}
-        <Typography variant="title-1" as="h1" className="mb-6 max-w-2xl mx-auto">
+        <Typography variant="title-1" as="h1" className="mb-6 w-full md:max-w-2xl mx-auto">
           From idea to launch in weeks, not months
         </Typography>
 
         {/* Subheading */}
-        <Typography variant="body-large" className="text-muted-foreground mb-4 max-w-2xl mx-auto">
+        <Typography variant="body-large" className="text-muted-foreground w-full md:max-w-2xl mx-auto">
           Building for startups & SMEs worldwide
         </Typography>
 
@@ -85,14 +86,15 @@ export function HeroSection() {
         </div>
 
         {/* CTA Buttons */}
-        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16">
-          <button className="btn-primary px-8 py-4 rounded-full min-w-[200px]">
+        <div className="w-full md:max-w-2xl mx-auto flex flex-col sm:flex-row gap-4 justify-center items-center mb-16">
+          <Button variant="primary" size="lg" className="min-w-50">
             <Typography variant="button">Book an intro call</Typography>
-          </button>
+          </Button>
 
-          <button className="btn-secondary px-8 py-4 rounded-full min-w-[200px] border-2 border-primary text-primary hover:bg-primary/5">
+          <Button variant="outline" size="lg" className="min-w-50  ">
             <Typography variant="button">View our services</Typography>
-          </button>
+          </Button>
+           
         </div>
 
         {/* Auto-Scrolling Project Carousel */}
