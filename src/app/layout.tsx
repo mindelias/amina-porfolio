@@ -5,6 +5,7 @@ import "./globals.css";
 import "./animations.css";
 import { ReactQueryProvider } from "@/providers/ReactQueryProvider";
 import { Navigation } from "@/components/common/Navigation";
+import { Footer } from "@/components/common/Footer";
 
 export const metadata: Metadata = {
   title: {
@@ -104,6 +105,7 @@ export default function RootLayout({
         <ReactQueryProvider>
           <ToastContainer className="p-3 w-fit text-sm" />
           {children}
+          <Footer />
         </ReactQueryProvider>
       </body>
     </html>

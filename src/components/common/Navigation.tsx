@@ -7,11 +7,11 @@ import { Typography } from "../ui/Typography";
 import { Button } from "../ui/CustomButton";
 
 const navItems = [
-  { label: "Services", href: "#services" },
-  { label: "Projects", href: "#projects" },
-  { label: "Process", href: "#process" },
-  { label: "Pricing", href: "#pricing" },
-  { label: "FAQs", href: "#faqs" },
+  { label: "Services", href: "/#services" },
+  { label: "Projects", href: "/#projects" },
+  { label: "Process", href: "/#process" },
+  { label: "Pricing", href: "/#pricing" },
+  { label: "FAQs", href: "/#faqs" },
 ];
 
 export function Navigation() {
@@ -45,7 +45,7 @@ export function Navigation() {
 
           {/* CTA Button */}
           <div className="flex items-center gap-4">
-            <a href="#cta" className="hidden md:block">
+            <a href="/#cta" className="hidden md:block">
               <Button variant="primary">Book an intro call</Button>
             </a>
 
@@ -84,7 +84,7 @@ export function Navigation() {
                 </li>
               ))}
               <li className="pt-4">
-                <a href="#cta">
+                <a href="/#cta">
                   <Button variant="primary" className="w-full">
                     <Typography variant="button">Book an intro call</Typography>
                   </Button>

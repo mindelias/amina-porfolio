@@ -4,6 +4,7 @@
  import { JSX } from 'react'
 import { Typography } from '../ui/Typography'
 import Image from 'next/image'
+import Link from 'next/link'
 
 const socialLinks = [
   { name: 'Facebook', icon: 'facebook', url: 'https://facebook.com/idea8lab' },
@@ -30,9 +31,20 @@ export function Footer() {
         </div>
         
         {/* Copyright */}
-        <Typography variant="caption" className="text-center text-muted-foreground block mb-6">
+        <Typography variant="caption" className="text-center text-muted-foreground block mb-3">
           IDEA8LAB 2025. All rights reserved.
         </Typography>
+
+        {/* Policy Links */}
+        <div className="flex justify-center gap-4 mb-6">
+          <Link href="/privacy" className="text-xs text-muted-foreground hover:text-primary transition-colors">
+            Privacy Policy
+          </Link>
+          <span className="text-xs text-muted-foreground">•</span>
+          <Link href="/terms" className="text-xs text-muted-foreground hover:text-primary transition-colors">
+            Terms of Use
+          </Link>
+        </div>
         
         {/* Social Links */}
         <div className="flex justify-center gap-6">
