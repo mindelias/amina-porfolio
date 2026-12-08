@@ -1,112 +1,48 @@
 import type { Metadata } from "next";
-import { ToastContainer } from "react-toastify";
-
 import "./globals.css";
 import "./animations.css";
-import { ReactQueryProvider } from "@/providers/ReactQueryProvider";
-import { Navigation } from "@/components/common/Navigation";
 import { Footer } from "@/components/common/Footer";
 
 export const metadata: Metadata = {
   title: {
-    default: "IDEA8LAB - Software Development for  Startups &  Entrepreneurs worldwide",
-    template: "%s | IDEA8LAB",
+    default: "Amina Shotade | Software Engineer, AI & Technical Architecture",
+    template: "%s | Amina Shotade",
   },
   description:
-    "Bring your idea to life. We build web , mobile apps and AI integrations for businesses globally. Fast, reliable, and affordable software development.",
+    "Portfolio of Amina Shotade — software engineer working across backend systems, AI-enabled products, web and mobile applications, and technical architecture.",
   keywords: [
-    "software development",
-    "web development",
-    "mobile apps",
-    "AI integrations",
-    "AI solutions",
-    "AI development",
-    "tech solutions",
-    "software company",
-    "app development",
-    "technology",
-    "software services",
-    "digital solutions",
-    "business apps",
-    "custom software development",
-    "software agency",
-    "full-stack development",
-    "frontend development",
-    "backend development",
-    "cloud solutions",
-    "agile development",
-    "software consulting",
-    "technology partner",
-    "digital transformation",
-    "startup tech",
-    "entrepreneurs",
-    "Nigeria",
-    "SME",
-    "startups",
-    "custom software",
-    "Lagos",
+    "Amina Shotade",
+    "software engineer",
+    "AI engineering",
+    "backend engineering",
+    "technical architecture",
+    "NestJS",
+    "Node.js",
+    "React",
+    "React Native",
+    "TypeScript",
   ],
-  authors: [{ name: "IDEA8LAB", url: "https://idea8lab.com" }],
-  creator: "IDEA8LAB",
-  publisher: "IDEA8LAB",
-
-  // Open Graph for social sharing (WhatsApp, Facebook, LinkedIn)
+  authors: [{ name: "Amina Shotade" }],
+  creator: "Amina Shotade",
   openGraph: {
-    title: "IDEA8LAB - Software Development for  Startups & Entrepreneurs worldwide",
-    description: "Bring your idea to life. We build web & mobile apps for businesses.",
-    url: "https://idea8lab.com",
-    siteName: "IDEA8LAB",
-    locale: "en_US",
+    title: "Amina Shotade | Software Engineer",
+    description: "Engineering work across AI products, backend systems and software architecture.",
     type: "website",
-    images: [
-      {
-        url: "/og-image.png", // Create this 1200x630px image
-        width: 1200,
-        height: 630,
-        alt: "IDEA8LAB - Software Development",
-      },
-    ],
+    locale: "en_US",
   },
-
-  // Twitter Card
   twitter: {
-    card: "summary_large_image",
-    title: "IDEA8LAB - Software Development",
-    description: "Bring your idea to life. We build web & mobile apps.",
-    creator: "@idea8lab",
-    images: ["/og-image.png"],
+    card: "summary",
+    title: "Amina Shotade | Software Engineer",
+    description: "Engineering work across AI products, backend systems and software architecture.",
   },
-
-  // Icons
-  icons: {
-    icon: "/favicon.ico",
-    apple: "/apple-touch-icon.png",
-  },
-
-  // Verification (add when you have them)
-  // verification: {
-  //   google: 'your-google-verification-code',
-  // },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className="scroll-smooth">
-      <head>
-        {/* Optional: Add Calendly script for booking widget */}
-        {/* <script src="https://assets.calendly.com/assets/external/widget.js" async /> */}
-      </head>
-      <body className={`antialiased bg-background text-foreground `}>
-        <Navigation />
-        <ReactQueryProvider>
-          <ToastContainer className="p-3 w-fit text-sm" />
-          {children}
-          <Footer />
-        </ReactQueryProvider>
+      <body className="min-h-screen bg-[#080d16] text-[#eef3fb] antialiased">
+        {children}
+        <Footer />
       </body>
     </html>
   );
