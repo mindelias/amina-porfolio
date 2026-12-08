@@ -7,7 +7,7 @@ import { ArrowDownRight, ArrowUpRight, Github, Linkedin, Mail, MoveUpRight } fro
 const projects = [
   { name: "WurqCred", category: "WORKFORCE OPERATIONS", image: "/images/projects/wurqcred.png", description: "A workforce and business operations platform supporting employer, staff and worker workflows.", contribution: "Technical design and backend engineering across onboarding, identity verification, role configuration and access workflows.", tags: ["Node.js", "TypeScript", "NestJS", "PostgreSQL", "Redis"] },
   { name: "Seflora AI", category: "AI CONTENT PLATFORM", image: "/images/services/ai-automation.svg", description: "An AI-powered content creation platform bringing conversational assistance and media generation into one workflow.", contribution: "Full-stack engineering across the product experience, AI integrations, asynchronous media processing and platform services.", tags: ["NestJS", "PostgreSQL", "Redis", "BullMQ", "NATS"], href: "https://dev.seflora.0ai.site/" },
-  { name: "Zero AI", category: "GENERATIVE VIDEO", image: "/images/projects/zero-ai.png", description: "A generative-video product focused on turning creative inputs into video outputs.", contribution: "Backend engineering around the shared AI generation engine and provider-oriented video workflows.", tags: ["NestJS", "TypeScript", "AI integrations"], href: "https://0ai.site/" },
+  { name: "Zero AI", category: "GENERATIVE VIDEO", image: "/images/projects/zero-ai.png", description: "A generative-video product focused on turning creative inputs into video outputs.", contribution: "Full-stack engineering across the product experience and AI-powered video generation workflows.", tags: ["NestJS", "TypeScript", "AI integrations"], href: "https://0ai.site/" },
   { name: "Linkify", category: "CREATOR & BUSINESS TOOLS", image: "/images/projects/linkify.png", description: "A platform that helps creators and businesses bring their important links together in one place.", contribution: "Product engineering contribution.", tags: ["Web platform", "Product engineering"], href: "https://linkify.bio/" },
   { name: "Trips", category: "TRAVEL TECHNOLOGY", image: "/images/projects/trips-lp.svg", description: "A travel platform for discovering and booking travel experiences.", contribution: "Software engineering contribution across product workflows.", tags: ["React Native", "React", "Node.js"], href: "https://www.trips.ng/ke" },
   { name: "Capera", category: "FINTECH", image: "/images/projects/withcapera.svg", description: "A digital financial product experience across web and mobile.", contribution: "Contributed across both frontend and backend engineering.", tags: ["Frontend", "Backend", "Fintech"] },
@@ -27,7 +27,7 @@ const rise = { hidden: { opacity: 0, y: 34 }, visible: { opacity: 1, y: 0 } };
 
 export default function HomePage() {
   const reduceMotion = useReducedMotion();
-  const reveal = reduceMotion ? {} : { initial: "hidden", whileInView: "visible", viewport: { once: true, amount: 0.16 }, variants: rise, transition: { duration: 0.75, ease: [0.22, 1, 0.36, 1] } };
+  const reveal = reduceMotion ? {} : { initial: "hidden", whileInView: "visible", viewport: { once: true, amount: 0.16 }, variants: rise, transition: { duration: 0.75, ease: [0.22, 1, 0.36, 1] as const } };
   return (
     <main className="overflow-hidden bg-[#faf9f6] text-[#24221f]">
       <header className="sticky top-0 z-50 border-b border-[#24221f]/10 bg-[#faf9f6]/90 backdrop-blur-xl">
@@ -52,7 +52,7 @@ export default function HomePage() {
           </div>
           <div className="mt-16 flex flex-wrap gap-x-8 gap-y-3 border-t border-[#24221f]/15 pt-6 text-xs font-semibold uppercase tracking-[.16em] text-[#77716a]"><span>8+ years building software</span><span>Web · Mobile · AI</span><span>Lagos, Nigeria</span></div>
         </motion.div>
-        <motion.div {...(reduceMotion ? {} : { initial: { opacity: 0, scale: .92, rotate: 3 }, animate: { opacity: 1, scale: 1, rotate: 0 }, transition: { duration: 1, delay: .15, ease: [0.22, 1, 0.36, 1] } })} className="relative mx-auto w-full max-w-[540px]">
+        <motion.div {...(reduceMotion ? {} : { initial: { opacity: 0, scale: .92, rotate: 3 }, animate: { opacity: 1, scale: 1, rotate: 0 }, transition: { duration: 1, delay: .15, ease: [0.22, 1, 0.36, 1] as const } })} className="relative mx-auto w-full max-w-[540px]">
           <div className="relative aspect-[.9] overflow-hidden rounded-[2rem] bg-[#e66b37] p-7 text-white md:p-10">
             <div className="absolute -right-16 -top-12 h-72 w-72 rounded-full border border-white/25"/><div className="absolute -right-2 top-12 h-72 w-72 rounded-full border border-white/25"/><div className="absolute -bottom-32 -left-20 h-80 w-80 rounded-full border border-white/25"/>
             <div className="relative flex h-full flex-col justify-between">
@@ -73,7 +73,7 @@ export default function HomePage() {
           </motion.div>
           <div className="grid gap-x-7 gap-y-14 md:grid-cols-2">
             {projects.map((project, index) => (
-              <motion.article key={project.name} {...(reduceMotion ? {} : { initial: { opacity: 0, y: 55 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: .12 }, transition: { duration: .7, delay: (index % 2) * .12, ease: [0.22, 1, 0.36, 1] } })} className="group">
+              <motion.article key={project.name} {...(reduceMotion ? {} : { initial: { opacity: 0, y: 55 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: .12 }, transition: { duration: .7, delay: (index % 2) * .12, ease: [0.22, 1, 0.36, 1] as const } })} className="group">
                 <a href={project.href || "#contact"} target={project.href ? "_blank" : undefined} rel={project.href ? "noreferrer" : undefined} className="relative block overflow-hidden rounded-[1.5rem] bg-[#e4e0d9]">
                   <div className="relative aspect-[1.42] overflow-hidden">
                     <Image src={project.image} alt={project.name + " product preview"} fill className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.045]" sizes="(max-width: 768px) 100vw, 50vw"/>
