@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import "./animations.css";
-import { Navigation } from "@/components/common/Navigation";
 import { Footer } from "@/components/common/Footer";
 
 export const metadata: Metadata = {
@@ -42,7 +41,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" className="scroll-smooth">
       <body className="min-h-screen bg-[#080d16] text-[#eef3fb] antialiased">
-        <Navigation />
         {children}
         <Footer />
       </body>
