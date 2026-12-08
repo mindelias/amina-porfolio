@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowDownRight, ArrowUpRight, Github, Linkedin, Mail, MoveUpRight } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Download, Github, Linkedin, Mail, MoveUpRight } from "lucide-react";
 
 const projects = [
   { name: "WurqCred", category: "WORKFORCE OPERATIONS", image: "/images/projects/wurqcred.png", description: "A workforce and business operations platform supporting employer, staff and worker workflows.", contribution: "Technical design and backend engineering across onboarding, identity verification, role configuration and access workflows.", tags: ["Node.js", "TypeScript", "NestJS", "PostgreSQL", "Redis"] },
@@ -49,6 +49,7 @@ export default function HomePage() {
           <div className="mt-10 flex flex-wrap items-center gap-4">
             <a href="#work" className="group inline-flex items-center gap-3 rounded-full bg-[#24221f] px-7 py-4 text-sm font-semibold text-white transition hover:bg-[#e66b37]">Explore selected work <ArrowDownRight size={17} className="transition-transform group-hover:translate-x-1 group-hover:translate-y-1"/></a>
             <a href="https://github.com/mindelias" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 px-3 py-3 text-sm font-semibold hover:text-[#e66b37]"><Github size={17}/> GitHub <ArrowUpRight size={14}/></a>
+            <a href="/Amina_Shotade_CV.pdf" download="Amina-Shotade-CV.pdf" className="inline-flex items-center gap-2 rounded-full border border-[#24221f]/20 px-5 py-3 text-sm font-semibold transition hover:border-[#e66b37] hover:text-[#e66b37]"><Download size={16}/> Download CV</a>
           </div>
           <div className="mt-16 flex flex-wrap gap-x-8 gap-y-3 border-t border-[#24221f]/15 pt-6 text-xs font-semibold uppercase tracking-[.16em] text-[#77716a]"><span>8+ years building software</span><span>Web · Mobile · AI</span><span>Lagos, Nigeria</span></div>
         </motion.div>
