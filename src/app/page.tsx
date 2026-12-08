@@ -1,128 +1,114 @@
-import Link from "next/link";
-import { ArrowDown, ArrowRight, Github, Linkedin, Mail, Server, BrainCircuit, Layers3, Smartphone, Workflow, ShieldCheck } from "lucide-react";
+"use client";
+
+import Image from "next/image";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowDownRight, ArrowUpRight, Github, Linkedin, Mail, MoveUpRight } from "lucide-react";
 
 const projects = [
-  {
-    name: "Seflora AI",
-    type: "AI CONTENT PLATFORM",
-    summary: "An AI-powered content creation platform designed around conversations, media generation and subscription-based usage.",
-    contribution: "Backend architecture and implementation across AI provider integrations, asynchronous media processing and platform services.",
-    architecture: ["NestJS", "PostgreSQL", "Redis", "BullMQ", "NATS", "OpenAI API", "S3 / MinIO", "FFmpeg"],
-    note: "Selected engineering work",
-  },
-  {
-    name: "Zero AI",
-    type: "GENERATIVE VIDEO",
-    summary: "A generative video product focused on turning creative inputs into video outputs.",
-    contribution: "Backend engineering around a shared AI generation engine and provider-oriented video generation workflows.",
-    architecture: ["NestJS", "TypeScript", "AI provider integrations", "Media processing"],
-    note: "Selected engineering work",
-  },
-  {
-    name: "WurqCred",
-    type: "WORKFORCE OPERATIONS",
-    summary: "A workforce and business operations platform supporting employer, staff and worker workflows.",
-    contribution: "Technical design and implementation work spanning identity verification, onboarding, role-based access and notification infrastructure.",
-    architecture: ["Node.js", "TypeScript", "NestJS", "PostgreSQL", "Redis", "Kafka", "REST APIs"],
-    note: "Selected engineering work",
-  },
+  { name: "WurqCred", category: "WORKFORCE OPERATIONS", image: "/images/projects/wurqcred.png", description: "A workforce and business operations platform supporting employer, staff and worker workflows.", contribution: "Technical design and backend engineering across onboarding, identity verification, role configuration and access workflows.", tags: ["Node.js", "TypeScript", "NestJS", "PostgreSQL", "Redis"] },
+  { name: "Seflora AI", category: "AI CONTENT PLATFORM", image: "/images/services/ai-automation.svg", description: "An AI-powered content creation platform bringing conversational assistance and media generation into one workflow.", contribution: "Full-stack engineering across the product experience, AI integrations, asynchronous media processing and platform services.", tags: ["NestJS", "PostgreSQL", "Redis", "BullMQ", "NATS"], href: "https://dev.seflora.0ai.site/" },
+  { name: "Zero AI", category: "GENERATIVE VIDEO", image: "/images/projects/zero-ai.png", description: "A generative-video product focused on turning creative inputs into video outputs.", contribution: "Full-stack engineering across the product experience and AI-powered video generation workflows.", tags: ["NestJS", "TypeScript", "AI integrations"], href: "https://0ai.site/" },
+  { name: "Linkify", category: "CREATOR & BUSINESS TOOLS", image: "/images/projects/linkify.png", description: "A platform that helps creators and businesses bring their important links together in one place.", contribution: "Product engineering contribution.", tags: ["Web platform", "Product engineering"], href: "https://linkify.bio/" },
+  { name: "Trips", category: "TRAVEL TECHNOLOGY", image: "/images/projects/trips-lp.svg", description: "A travel platform for discovering and booking travel experiences.", contribution: "Software engineering contribution across product workflows.", tags: ["React Native", "React", "Node.js"], href: "https://www.trips.ng/ke" },
+  { name: "Capera", category: "FINTECH", image: "/images/projects/withcapera.svg", description: "A digital financial product experience across web and mobile.", contribution: "Contributed across both frontend and backend engineering.", tags: ["Frontend", "Backend", "Fintech"] },
+  { name: "Seamfix", category: "IDENTITY & DIGITAL SERVICES", image: "/images/projects/seamfix-1.svg", description: "Digital identity and services product experiences.", contribution: "Led the frontend engineering contribution.", tags: ["Frontend", "React", "API integration"] },
+  { name: "Payment Platform", category: "PAYMENTS", image: "/images/projects/payment-platform.svg", description: "A payment product interface focused on clear transaction workflows.", contribution: "Led the frontend engineering contribution.", tags: ["Frontend", "Payments", "API integration"] },
+  { name: "Karibu", category: "MOBILE APPLICATION", image: "/images/projects/karibu-app.svg", description: "A mobile product experience presented through selected application screens.", contribution: "Mobile and application engineering contribution.", tags: ["React Native", "Mobile"] },
 ];
 
 const capabilities = [
-  { icon: BrainCircuit, title: "AI-enabled products", text: "AI provider integrations, generation workflows, media pipelines and usage-aware platform services." },
-  { icon: Server, title: "Backend architecture", text: "API design, modular services, data modelling, asynchronous processing and integration boundaries." },
-  { icon: Layers3, title: "System design", text: "Domain boundaries, authorization models, consistency, reliability and pragmatic architecture decisions." },
-  { icon: Smartphone, title: "Web and mobile", text: "Product interfaces and cross-platform applications built with React, Next.js and React Native." },
-  { icon: Workflow, title: "Distributed workflows", text: "Queues, event-driven processing, retries, idempotency and operational failure handling." },
-  { icon: ShieldCheck, title: "Security and access", text: "Authentication, role-based authorization, tenant-aware access and secure workflow design." },
+  ["01", "Backend & platform engineering", "APIs, data models, queues, integrations and dependable application foundations."],
+  ["02", "AI product engineering", "LLM integrations, generative workflows, provider abstractions and media pipelines."],
+  ["03", "Web & mobile applications", "Product experiences built across React, Next.js and React Native."],
+  ["04", "Technical leadership", "Turning product requirements into clear technical decisions and deliverable engineering work."],
 ];
 
+const rise = { hidden: { opacity: 0, y: 34 }, visible: { opacity: 1, y: 0 } };
+
 export default function HomePage() {
+  const reduceMotion = useReducedMotion();
+  const reveal = reduceMotion ? {} : { initial: "hidden", whileInView: "visible", viewport: { once: true, amount: 0.16 }, variants: rise, transition: { duration: 0.75, ease: [0.22, 1, 0.36, 1] as const } };
   return (
-    <main className="min-h-screen bg-[#080d16] text-[#eef3fb]">
-      <section className="relative overflow-hidden border-b border-white/10">
-        <div className="pointer-events-none absolute -right-40 -top-48 h-[34rem] w-[34rem] rounded-full bg-cyan-400/10 blur-[120px]" />
-        <div className="mx-auto max-w-6xl px-6">
-          <div className="flex h-20 items-center justify-between border-b border-white/10">
-            <Link href="/" className="text-lg font-semibold tracking-tight">Amina <span className="text-cyan-300">Shotade</span></Link>
-            <nav className="hidden items-center gap-8 text-sm text-slate-300 md:flex">
-              <a href="#work" className="hover:text-cyan-300">Work</a>
-              <a href="#expertise" className="hover:text-cyan-300">Expertise</a>
-              <a href="#about" className="hover:text-cyan-300">About</a>
-              <a href="#contact" className="hover:text-cyan-300">Contact</a>
-            </nav>
-            <a href="#contact" className="rounded-full border border-cyan-300/40 px-4 py-2 text-sm text-cyan-200 transition hover:bg-cyan-300 hover:text-slate-950">Let’s connect <ArrowRight className="ml-1 inline h-3.5 w-3.5" /></a>
+    <main className="overflow-hidden bg-[#faf9f6] text-[#24221f]">
+      <header className="sticky top-0 z-50 border-b border-[#24221f]/10 bg-[#faf9f6]/90 backdrop-blur-xl">
+        <nav className="mx-auto flex max-w-[1380px] items-center justify-between px-5 py-5 md:px-10">
+          <a href="#top" className="font-semibold tracking-[-0.055em] text-xl md:text-2xl">Amina Shotade<span className="text-[#e66b37]">.</span></a>
+          <div className="hidden items-center gap-9 text-sm md:flex">
+            <a className="transition hover:text-[#e66b37]" href="#work">Selected work</a><a className="transition hover:text-[#e66b37]" href="#about">About</a><a className="transition hover:text-[#e66b37]" href="#expertise">Expertise</a>
           </div>
+          <a href="#contact" className="group inline-flex items-center gap-2 rounded-full bg-[#e66b37] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#c95020]">Let’s talk <MoveUpRight size={15} className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"/></a>
+        </nav>
+      </header>
 
-          <div className="grid gap-14 py-24 md:grid-cols-[1.3fr_0.7fr] md:items-center md:py-32">
-            <div>
-              <p className="mb-6 flex items-center gap-3 text-xs font-semibold tracking-[0.24em] text-cyan-300"><span className="h-px w-8 bg-cyan-300" /> SOFTWARE ENGINEERING · AI · ARCHITECTURE</p>
-              <h1 className="max-w-3xl text-5xl font-semibold leading-[1.08] tracking-[-0.045em] md:text-7xl">I build software systems that solve <span className="text-cyan-300">real problems.</span></h1>
-              <p className="mt-8 max-w-2xl text-lg leading-8 text-slate-400">I’m Amina Shotade, a software engineer working across backend systems, AI-enabled products, web and mobile applications, and technical architecture.</p>
-              <div className="mt-10 flex flex-wrap gap-4">
-                <a href="#work" className="rounded-full bg-cyan-300 px-6 py-3 text-sm font-semibold text-slate-950 transition hover:bg-cyan-200">Explore my work <ArrowDown className="ml-2 inline h-4 w-4" /></a>
-                <a href="https://github.com/mindelias" target="_blank" rel="noreferrer" className="rounded-full border border-white/20 px-6 py-3 text-sm font-semibold text-white transition hover:border-cyan-300/60"><Github className="mr-2 inline h-4 w-4" /> GitHub</a>
-              </div>
-            </div>
-            <div className="relative">
-              <div className="rounded-3xl border border-white/10 bg-white/[0.035] p-6 shadow-2xl shadow-cyan-950/30">
-                <div className="mb-8 flex items-center justify-between"><span className="text-xs tracking-[0.2em] text-slate-500">ENGINEERING FOCUS</span><span className="h-2 w-2 rounded-full bg-emerald-400" /></div>
-                <div className="space-y-5">
-                  {[
-                    ["01", "AI product engineering", "Building useful AI-powered workflows"],
-                    ["02", "Backend and platforms", "Designing reliable application foundations"],
-                    ["03", "Technical architecture", "Making trade-offs explicit and practical"],
-                  ].map(([number, title, description]) => <div key={number} className="flex gap-4 border-b border-white/10 pb-5 last:border-0 last:pb-0"><span className="pt-1 font-mono text-xs text-cyan-300">{number}</span><div><h2 className="font-medium">{title}</h2><p className="mt-1 text-sm text-slate-500">{description}</p></div></div>)}
-                </div>
-                <div className="mt-8 rounded-2xl bg-[#0e1928] p-4 font-mono text-xs leading-6 text-slate-400"><span className="text-cyan-300">const</span> approach = [<br />&nbsp; "Understand the problem",<br />&nbsp; "Design for failure",<br />&nbsp; "Build for change"<br />];</div>
-              </div>
-              <div className="absolute -bottom-5 -left-5 -z-10 h-32 w-32 rounded-full border border-cyan-300/20" />
+      <section id="top" className="relative mx-auto grid min-h-[680px] max-w-[1380px] items-center gap-12 px-5 py-24 md:grid-cols-[1.15fr_.85fr] md:px-10 md:py-32">
+        <div className="pointer-events-none absolute -left-48 top-16 h-[460px] w-[460px] rounded-full bg-[#f1d5c5]/50 blur-[100px]"/>
+        <motion.div {...reveal} className="relative z-10">
+          <p className="mb-8 flex items-center gap-3 text-[11px] font-bold uppercase tracking-[.25em] text-[#b6532a]"><span className="h-px w-10 bg-[#e66b37]"/> Software engineer · Product builder · Technical leader</p>
+          <h1 className="max-w-4xl text-[clamp(3.5rem,8vw,7.6rem)] font-medium leading-[.91] tracking-[-.075em]">I make complex ideas <span className="font-serif italic font-normal text-[#e66b37]">work.</span></h1>
+          <p className="mt-9 max-w-xl text-lg leading-8 text-[#66615c] md:text-xl">I’m Amina — a senior software engineer building thoughtful digital products, dependable platforms and AI-powered applications.</p>
+          <div className="mt-10 flex flex-wrap items-center gap-4">
+            <a href="#work" className="group inline-flex items-center gap-3 rounded-full bg-[#24221f] px-7 py-4 text-sm font-semibold text-white transition hover:bg-[#e66b37]">Explore selected work <ArrowDownRight size={17} className="transition-transform group-hover:translate-x-1 group-hover:translate-y-1"/></a>
+            <a href="https://github.com/mindelias" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 px-3 py-3 text-sm font-semibold hover:text-[#e66b37]"><Github size={17}/> GitHub <ArrowUpRight size={14}/></a>
+          </div>
+          <div className="mt-16 flex flex-wrap gap-x-8 gap-y-3 border-t border-[#24221f]/15 pt-6 text-xs font-semibold uppercase tracking-[.16em] text-[#77716a]"><span>8+ years building software</span><span>Web · Mobile · AI</span><span>Lagos, Nigeria</span></div>
+        </motion.div>
+        <motion.div {...(reduceMotion ? {} : { initial: { opacity: 0, scale: .92, rotate: 3 }, animate: { opacity: 1, scale: 1, rotate: 0 }, transition: { duration: 1, delay: .15, ease: [0.22, 1, 0.36, 1] as const } })} className="relative mx-auto w-full max-w-[540px]">
+          <div className="relative aspect-[.9] overflow-hidden rounded-[2rem] bg-[#e66b37] p-7 text-white md:p-10">
+            <div className="absolute -right-16 -top-12 h-72 w-72 rounded-full border border-white/25"/><div className="absolute -right-2 top-12 h-72 w-72 rounded-full border border-white/25"/><div className="absolute -bottom-32 -left-20 h-80 w-80 rounded-full border border-white/25"/>
+            <div className="relative flex h-full flex-col justify-between">
+              <div className="flex items-start justify-between"><span className="text-xs font-semibold uppercase tracking-[.22em]">A closer look at how I build</span><span className="text-3xl">↗</span></div>
+              <div><p className="font-serif text-6xl italic leading-none md:text-7xl">Think.</p><p className="mt-2 font-serif text-6xl italic leading-none md:text-7xl">Design.</p><p className="mt-2 font-serif text-6xl italic leading-none md:text-7xl">Deliver.</p></div>
+              <div className="flex items-end justify-between border-t border-white/40 pt-5"><span className="max-w-[210px] text-sm leading-6 text-white/80">Good engineering starts with understanding the problem.</span><span className="font-mono text-xs">AS / 2026</span></div>
             </div>
           </div>
-        </div>
+          {!reduceMotion && <motion.div aria-hidden className="absolute -right-5 top-1/3 h-20 w-20 rounded-full border-[12px] border-[#faf9f6] bg-[#29251f]" animate={{ y: [0, -18, 0], rotate: [0, 90, 180] }} transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}/>}
+        </motion.div>
       </section>
 
-      <section id="work" className="mx-auto max-w-6xl px-6 py-24">
-        <div className="mb-12 flex flex-col justify-between gap-5 md:flex-row md:items-end">
-          <div><p className="text-xs font-semibold tracking-[0.22em] text-cyan-300">SELECTED WORK</p><h2 className="mt-4 text-3xl font-semibold tracking-tight md:text-4xl">Products and systems I’ve worked on</h2></div>
-          <p className="max-w-md text-sm leading-6 text-slate-400">A selection of engineering work across AI products and business platforms. Contributions are described at a high level; detailed case studies can be added as project evidence is approved.</p>
-        </div>
-        <div className="grid gap-5 lg:grid-cols-3">
-          {projects.map((project, index) => <article key={project.name} className="group flex flex-col rounded-3xl border border-white/10 bg-white/[0.025] p-7 transition hover:-translate-y-1 hover:border-cyan-300/40 hover:bg-white/[0.045]">
-            <div className="mb-10 flex items-center justify-between"><span className="text-xs font-semibold tracking-[0.18em] text-cyan-300">{project.type}</span><span className="font-mono text-xs text-slate-600">0{index + 1}</span></div>
-            <h3 className="text-2xl font-semibold">{project.name}</h3>
-            <p className="mt-4 min-h-20 text-sm leading-6 text-slate-400">{project.summary}</p>
-            <div className="mt-6 border-t border-white/10 pt-5"><p className="text-xs font-semibold uppercase tracking-wider text-slate-500">Engineering contribution</p><p className="mt-2 text-sm leading-6 text-slate-300">{project.contribution}</p></div>
-            <div className="mt-6 flex flex-wrap gap-2">{project.architecture.map((item) => <span key={item} className="rounded-full border border-white/10 px-3 py-1.5 text-xs text-slate-400">{item}</span>)}</div>
-            <p className="mt-auto pt-8 text-xs text-slate-600">{project.note}</p>
-          </article>)}
-        </div>
-      </section>
-
-      <section id="expertise" className="border-y border-white/10 bg-[#0b1320]">
-        <div className="mx-auto max-w-6xl px-6 py-24">
-          <p className="text-xs font-semibold tracking-[0.22em] text-cyan-300">WHAT I WORK ON</p>
-          <h2 className="mt-4 max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">Engineering across the product lifecycle.</h2>
-          <div className="mt-12 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-            {capabilities.map(({ icon: Icon, title, text }) => <div key={title}><div className="mb-5 inline-flex rounded-xl border border-cyan-300/20 bg-cyan-300/5 p-3 text-cyan-300"><Icon className="h-5 w-5" /></div><h3 className="text-lg font-semibold">{title}</h3><p className="mt-3 text-sm leading-6 text-slate-400">{text}</p></div>)}
+      <section id="work" className="bg-[#f0eee9] px-5 py-24 md:px-10 md:py-32">
+        <div className="mx-auto max-w-[1380px]">
+          <motion.div {...reveal} className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div><p className="text-xs font-bold uppercase tracking-[.24em] text-[#b6532a]">01 / Selected work</p><h2 className="mt-5 max-w-3xl text-5xl font-medium leading-[.98] tracking-[-.06em] md:text-7xl">A few things I’ve helped <span className="font-serif italic font-normal text-[#e66b37]">bring to life.</span></h2></div>
+            <p className="max-w-sm text-base leading-7 text-[#706a63]">Real products, real interfaces and engineering work across different problem spaces. Select a project to explore it.</p>
+          </motion.div>
+          <div className="grid gap-x-7 gap-y-14 md:grid-cols-2">
+            {projects.map((project, index) => (
+              <motion.article key={project.name} {...(reduceMotion ? {} : { initial: { opacity: 0, y: 55 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: .12 }, transition: { duration: .7, delay: (index % 2) * .12, ease: [0.22, 1, 0.36, 1] as const } })} className="group">
+                <a href={project.href || "#contact"} target={project.href ? "_blank" : undefined} rel={project.href ? "noreferrer" : undefined} className="relative block overflow-hidden rounded-[1.5rem] bg-[#e4e0d9]">
+                  <div className="relative aspect-[1.42] overflow-hidden">
+                    <Image src={project.image} alt={project.name + " product preview"} fill className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.045]" sizes="(max-width: 768px) 100vw, 50vw"/>
+                  </div>
+                  <span className="absolute right-5 top-5 grid h-11 w-11 place-items-center rounded-full bg-[#faf9f6] text-[#24221f] transition duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:bg-[#e66b37] group-hover:text-white"><ArrowUpRight size={19}/></span>
+                </a>
+                <div className="mt-5 flex items-start justify-between gap-4"><div><p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#b6532a]">{project.category}</p><h3 className="mt-2 text-3xl font-medium tracking-[-.045em]">{project.name}</h3></div><span className="pt-1 font-mono text-xs text-[#8b847c]">0{index + 1}</span></div>
+                <p className="mt-3 max-w-xl text-sm leading-6 text-[#6b655e]">{project.description}</p>
+                <p className="mt-3 max-w-xl text-sm leading-6"><span className="font-semibold">My contribution: </span><span className="text-[#6b655e]">{project.contribution}</span></p>
+                <div className="mt-4 flex flex-wrap gap-2">{project.tags.map(tag => <span key={tag} className="rounded-full border border-[#24221f]/15 px-3 py-1.5 text-[11px] text-[#625c55]">{tag}</span>)}</div>
+              </motion.article>
+            ))}
           </div>
         </div>
       </section>
 
-      <section id="about" className="mx-auto grid max-w-6xl gap-12 px-6 py-24 md:grid-cols-[0.7fr_1.3fr]">
-        <div><p className="text-xs font-semibold tracking-[0.22em] text-cyan-300">ABOUT</p><h2 className="mt-4 text-3xl font-semibold tracking-tight md:text-4xl">How I think about engineering.</h2></div>
-        <div className="space-y-5 text-base leading-8 text-slate-400">
-          <p>I’m an engineer interested in the space where product requirements meet complex technical systems. My work spans application development, backend engineering, AI integrations and architecture.</p>
-          <p>I care about understanding the underlying problem before choosing a technology. That means making system boundaries clear, protecting data integrity, planning for failures and keeping solutions maintainable for the teams that operate them.</p>
-          <p>I’m also developing my technical leadership practice: reviewing design decisions, communicating trade-offs and helping teams turn product requirements into dependable software.</p>
+      <section id="expertise" className="px-5 py-24 md:px-10 md:py-32">
+        <div className="mx-auto max-w-[1380px]">
+          <motion.div {...reveal}><p className="text-xs font-bold uppercase tracking-[.24em] text-[#b6532a]">02 / What I bring</p><h2 className="mt-5 max-w-3xl text-5xl font-medium leading-[.98] tracking-[-.06em] md:text-7xl">Engineering from the <span className="font-serif italic font-normal text-[#e66b37]">inside out.</span></h2></motion.div>
+          <div className="mt-16 border-t border-[#24221f]/15">{capabilities.map(([number,title,description]) => <motion.div key={number} {...reveal} className="grid gap-3 border-b border-[#24221f]/15 py-7 md:grid-cols-[80px_1fr_1fr] md:items-center"><span className="font-mono text-xs text-[#b6532a]">{number}</span><h3 className="text-2xl font-medium tracking-[-.04em]">{title}</h3><p className="max-w-lg text-sm leading-6 text-[#706a63]">{description}</p></motion.div>)}</div>
         </div>
       </section>
 
-      <section id="contact" className="border-t border-white/10 bg-[#0b1320]">
-        <div className="mx-auto flex max-w-6xl flex-col gap-8 px-6 py-20 md:flex-row md:items-center md:justify-between">
-          <div><p className="text-xs font-semibold tracking-[0.22em] text-cyan-300">CONTACT</p><h2 className="mt-4 text-3xl font-semibold tracking-tight md:text-4xl">Have a meaningful problem to solve?</h2><p className="mt-4 max-w-xl text-sm leading-6 text-slate-400">I’m open to conversations about engineering leadership, AI product development and challenging software systems.</p></div>
-          <a href="https://github.com/mindelias" target="_blank" rel="noreferrer" className="shrink-0 rounded-full bg-cyan-300 px-6 py-3 text-sm font-semibold text-slate-950 transition hover:bg-cyan-200">Connect on GitHub <ArrowRight className="ml-2 inline h-4 w-4" /></a>
-        </div>
+      <section id="about" className="bg-[#24221f] px-5 py-24 text-[#faf9f6] md:px-10 md:py-32">
+        <motion.div {...reveal} className="mx-auto grid max-w-[1380px] gap-12 md:grid-cols-[.8fr_1.2fr]">
+          <div><p className="text-xs font-bold uppercase tracking-[.24em] text-[#f19a70]">03 / A little about me</p><h2 className="mt-5 text-5xl font-medium leading-[.98] tracking-[-.06em] md:text-7xl">Curiosity first. <span className="font-serif italic font-normal text-[#f19a70]">Complexity second.</span></h2></div>
+          <div className="space-y-6 text-lg leading-8 text-white/70"><p>I’m a senior full-stack engineer with 8+ years of experience building web and mobile applications across fintech, workforce operations and AI-powered products.</p><p>I work across frontend experiences, backend services and the architecture connecting them. I care about making sound technical decisions, protecting data integrity and building systems that teams can understand, operate and evolve.</p><p>My approach is practical: understand the problem, make the trade-offs visible, then build the simplest dependable solution.</p><a href="#contact" className="inline-flex items-center gap-3 border-b border-[#f19a70] pb-2 text-sm font-semibold text-[#f19a70]">More about working together <ArrowUpRight size={16}/></a></div>
+        </motion.div>
+      </section>
+
+      <section id="contact" className="px-5 py-24 md:px-10 md:py-32">
+        <motion.div {...reveal} className="mx-auto max-w-[1380px]">
+          <p className="text-xs font-bold uppercase tracking-[.24em] text-[#b6532a]">04 / Get in touch</p>
+          <div className="mt-6 flex flex-col justify-between gap-10 md:flex-row md:items-end"><h2 className="max-w-4xl text-6xl font-medium leading-[.92] tracking-[-.07em] md:text-8xl">Let’s build something <span className="font-serif italic font-normal text-[#e66b37]">that matters.</span></h2><div className="flex shrink-0 flex-col items-start gap-4"><a href="mailto:shotadeaminat@gmail.com" className="inline-flex items-center gap-3 rounded-full bg-[#e66b37] px-7 py-4 text-sm font-semibold text-white transition hover:bg-[#c95020]"><Mail size={17}/> Email me <ArrowUpRight size={16}/></a><div className="flex gap-5 text-sm text-[#6b655e]"><a className="hover:text-[#e66b37]" href="https://www.linkedin.com/in/shotade-aminat" target="_blank" rel="noreferrer"><Linkedin size={17}/></a><a className="hover:text-[#e66b37]" href="https://github.com/mindelias" target="_blank" rel="noreferrer"><Github size={17}/></a></div></div></div>
+        </motion.div>
       </section>
     </main>
   );
